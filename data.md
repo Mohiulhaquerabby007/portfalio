@@ -171,6 +171,30 @@ Linux (Ubuntu), Windows
 - tags: IoT, ESP32-S3, Air Quality, EPA AQI, Autonomous Purification, Green Computing
 - abstract: Proposed an IoT-based, low-cost intelligent air-quality monitoring and autonomous purification system powered by an ESP32-S3 microcontroller. The architecture monitors multiple atmospheric pollutants, applies standard EPA-based Air Quality Index (AQI) calculations, incorporates real-time sensor-health monitoring, and drives multi-stage autonomous purification with solar-first power management and remote telemetry.
 
+## Survey
+<!-- Systematic Literature Review & Benchmarking Survey on Elicit -->
+- title: Label-Free Test-Time Adaptation for Intrusion Detection
+- topic: Test-Time Adaptation & Machine Learning in Cybersecurity
+- status: Systematic Literature Review
+- curator: Mohiul Haque Rabby
+- platform: Elicit AI Research
+- artifact_url: https://elicit.com/artifact/bb8bde41-b4ae-4be7-af38-6bde22e144f0?share_ref=ab137438-65d9-4dd0-9348-aeca6e138f7d
+- paper_count: 7 Foundational Papers
+- benchmark_datasets: CIC-IDS-2018, UNSW-NB15, NF-UNSW-NB15-v3
+- tags: Test-Time Adaptation, Source-Free Domain Adaptation, NIDS, Network Security, Concept Drift, Unsupervised Learning
+- abstract: A systematic review and comparative analysis investigating label-free, source-free test-time adaptation (TTA/SFDA) techniques for Network Intrusion Detection Systems (NIDS). Explores how intrusion detection models can autonomously adapt to domain shifts and non-stationary traffic distributions without accessing proprietary source data or target labels at deployment.
+
+## Survey Papers
+| Title | Venue | Year | Takeaway | Link |
+|---|---|---|---|---|
+| Bridging Training–Deployment Gap in Intrusion Detection With Source-Free Domain Adaptation | IEEE TNSM | 2026 | TRANSFA-IDS adapts source-trained detector using unlabeled target traffic; evaluated on CIC-IDS-2018 & UNSW-NB15. | https://www.semanticscholar.org/paper/faf04b05ca5e822196e9515a4388e0ca3955b2b9 |
+| A privacy-preserving source-free unsupervised domain adaptation framework for robust network intrusion detection under domain shift | Eng. Res. Express | 2026 | Aligns unlabeled target traffic to source benign prototypes; cross-dataset transfer to NF-UNSW-NB15-v3 without source data. | https://doi.org/10.1088/2631-8695/aea3b0 |
+| NetTTT: Online Self-Adaptation Inference via Test-Time Training for Encrypted Traffic Classification | IEEE IoT Journal | 2026 | Unsupervised layerwise optimization at inference time for encrypted traffic under distribution shifts. | https://www.semanticscholar.org/paper/03a9504808a36d27d9b50bad06b244130cc27538 |
+| TTANAD: Test-Time Augmentation for Network Anomaly Detection | Entropy | 2021 | Temporal test-time augmentations of monitored traffic streams to enhance anomaly detection reliability. | https://www.mdpi.com/1099-4300/25/5/820/pdf?version=1684481613 |
+| Beyond Retraining: Source-Free Adaptation for Generalizable Intrusion Detection | IEEE ICC | 2026 | Fine-tunes final Transformer block on sparse unlabeled traffic in cross-dataset CICIDS2018 <-> UNSW-NB15 benchmarks. | https://www.semanticscholar.org/paper/358a7ca7512d10fe6fc1b63d87552f84bbd55a94 |
+| Machine Learning in Network Intrusion Detection: A Cross-Dataset Generalization Study | IEEE Access | 2024 | Evaluates 4 classifiers over 4 network datasets; quantifies substantial in-dataset vs cross-dataset generalization gaps. | https://doi.org/10.1109/access.2024.3472907 |
+| MADCAT: Combating Malware Detection Under Concept Drift with Test-Time Adaptation | arXiv (CS) | 2025 | Self-supervised encoder updates at test time to mitigate non-stationary concept drift in continuous malware streams. | https://arxiv.org/pdf/2505.18734 |
+
 ## ICPC
 <!-- Verified official participation and standings from https://icpc.bubt.edu.bd/standing.php -->
 - team: JKKNIU Picnic Team

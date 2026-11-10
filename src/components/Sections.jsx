@@ -1,12 +1,13 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { animate, motion, useInView } from 'framer-motion'
 import {
-  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, CheckCircle2, ClipboardCheck, Clock, Database, Flame, Landmark, GraduationCap, Github, Linkedin, Mail, MapPin,
-  Send, Smartphone, Shield, Trophy, Users, Wrench, Code2, Monitor, Terminal, Phone,
+  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, CheckCircle2, ClipboardCheck, Clock, Database, ExternalLink, FileText, Flame, Landmark, Layers, GraduationCap, Github, Linkedin, Mail, MapPin,
+  Send, Smartphone, Shield, Sparkles, Trophy, Users, Wrench, Code2, Monitor, Terminal, Phone,
 } from 'lucide-react'
 import {
   CERTIFICATIONS, CONTACT_EMAIL, CONTESTS, COURSES, EDUCATION, GROUP_COLOR, HERO, ICPC, MEDALS, ORGANIZATIONS, OVERVIEW, PROFILE, PROJECTS,
-  RESEARCH, SKILLS, SKILL_GROUPS, STATS,
+  RESEARCH, SKILLS, SKILL_GROUPS, STATS, SURVEY, SURVEY_PAPERS,
 } from '../data'
 
 export const CodeforcesIcon = ({ size = 16, className = '' }) => (
@@ -370,8 +371,20 @@ export const IeeeEmblem = ({ className = 'h-10 w-10' }) => (
   </svg>
 )
 
+/* ───────── Elicit Research Emblem ───────── */
+export const ElicitLogo = ({ className = 'h-10 w-10' }) => (
+  <svg viewBox="0 0 64 64" fill="none" className={className} role="img" aria-label="Elicit Research Platform">
+    <rect width="64" height="64" rx="14" fill="#6366F1" />
+    <circle cx="32" cy="32" r="14" fill="#ffffff" fillOpacity="0.18" />
+    <path d="M32 14 V50 M14 32 H50 M19 19 L45 45 M19 45 L45 19" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="32" cy="32" r="5" fill="#ffffff" />
+  </svg>
+)
+
 /* ───────── § 03 Research & Publications ───────── */
 export const Research = () => {
+  const [tab, setTab] = useState('all')
+
   const r = RESEARCH || {
     title: 'IoT-Based Low-Cost Intelligent Air-Quality Monitoring and Self-Calibrated Autonomous Purification System',
     paper_id: 'IEEE_i-COSTE_2026_5374',
@@ -391,7 +404,28 @@ export const Research = () => {
     abstract: 'Proposed an IoT-based, low-cost intelligent air-quality monitoring and autonomous purification system powered by an ESP32-S3 microcontroller. The architecture monitors multiple atmospheric pollutants, applies standard EPA-based Air Quality Index (AQI) calculations, incorporates real-time sensor-health monitoring, and drives multi-stage autonomous purification with solar-first power management and remote telemetry.',
   }
 
-  const tags = r.tags ? r.tags.split(',').map((t) => t.trim()) : []
+  const s = SURVEY || {
+    title: 'Label-Free Test-Time Adaptation for Intrusion Detection',
+    topic: 'Test-Time Adaptation & Machine Learning in Cybersecurity',
+    status: 'Systematic Literature Review',
+    curator: 'Mohiul Haque Rabby',
+    platform: 'Elicit AI Research',
+    artifact_url: 'https://elicit.com/artifact/bb8bde41-b4ae-4be7-af38-6bde22e144f0?share_ref=ab137438-65d9-4dd0-9348-aeca6e138f7d',
+    paper_count: '7 Foundational Papers',
+    benchmark_datasets: 'CIC-IDS-2018, UNSW-NB15, NF-UNSW-NB15-v3',
+    tags: 'Test-Time Adaptation, Source-Free Domain Adaptation, NIDS, Network Security, Concept Drift, Unsupervised Learning',
+    abstract: 'A systematic review and comparative analysis investigating label-free, source-free test-time adaptation (TTA/SFDA) techniques for Network Intrusion Detection Systems (NIDS). Explores how intrusion detection models can autonomously adapt to domain shifts and non-stationary traffic distributions without accessing proprietary source data or target labels at deployment.',
+  }
+
+  const rTags = r.tags ? r.tags.split(',').map((t) => t.trim()) : []
+  const sTags = s.tags ? s.tags.split(',').map((t) => t.trim()) : []
+  const surveyPapers = SURVEY_PAPERS || []
+
+  const TABS = [
+    { id: 'all', label: 'All Research (2)' },
+    { id: 'ieee', label: 'IEEE i-COSTE 2026 (Accepted)' },
+    { id: 'elicit', label: 'Elicit Survey (NIDS TTA)' },
+  ]
 
   return (
     <Wrap
@@ -399,131 +433,349 @@ export const Research = () => {
       num="03"
       kicker="Research & Publications"
       title="Academic Publications & Applied Research."
-      intro="Peer-reviewed research and applied innovations in IoT, environmental sensing, and sustainable computing."
+      intro="Peer-reviewed publications, systematic literature reviews, and benchmark surveys across IoT systems and cybersecurity."
     >
-      <Reveal>
-        <article className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 md:p-10">
-          {/* Subtle ambient lighting */}
-          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#00629B]/15 blur-3xl" aria-hidden />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+      {/* Category selector tabs */}
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div role="tablist" className="flex flex-wrap gap-2">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                tab === t.id
+                  ? 'bg-ink text-paper'
+                  : 'border border-stone-200 bg-surface text-stone-600 hover:border-ink'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-stone-500">
+          Curated &amp; Authored by <span className="font-semibold text-stone-700">Mohiul Haque Rabby</span>
+        </p>
+      </div>
 
-          <div className="relative">
-            {/* Top metadata row */}
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="flex items-center gap-3.5">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-stone-200 bg-stone-50 shadow-sm">
-                  <IeeeEmblem className="h-10 w-10" />
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="label font-bold text-[#00629B] dark:text-sky-400">{r.conference_short || 'IEEE i-COSTE 2026'}</span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600">
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                      {r.status || 'Accepted'}
-                    </span>
-                    <span className="chip !py-0.5 !text-xs font-mono text-stone-600">
-                      {r.paper_type || 'Full Research Paper'}
-                    </span>
+      <div className="space-y-10">
+        {/* CARD 1: IEEE i-COSTE 2026 ACCEPTED PAPER */}
+        {(tab === 'all' || tab === 'ieee') && (
+          <Reveal>
+            <article className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 md:p-10">
+              <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#00629B]/15 blur-3xl" aria-hidden />
+              <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+
+              <div className="relative">
+                {/* Top metadata row */}
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl border border-stone-200 bg-stone-50 shadow-sm">
+                      <IeeeEmblem className="h-10 w-10" />
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="label font-bold text-[#00629B] dark:text-sky-400">{r.conference_short || 'IEEE i-COSTE 2026'}</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                          {r.status || 'Accepted'}
+                        </span>
+                        <span className="chip !py-0.5 !text-xs font-mono text-stone-600">
+                          {r.paper_type || 'Full Research Paper'}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-mono text-xs text-stone-400">
+                        Paper ID: <span className="font-semibold text-stone-700">{r.paper_id}</span>
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-1 font-mono text-xs text-stone-400">
-                    Paper ID: <span className="font-semibold text-stone-700">{r.paper_id}</span>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={r.conference_url || 'https://i-coste.org/'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn !py-2.5 bg-ink text-paper hover:bg-teal-800"
+                    >
+                      <BookOpen size={16} /> Official Conference Site <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Paper Title */}
+                <div className="mt-6">
+                  <p className="label">Accepted Research Paper · Environmental IoT &amp; Embedded AI</p>
+                  <h3 className="font-serif text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl md:text-4xl">
+                    {r.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-stone-600">
+                    {r.conference}
                   </p>
                 </div>
-              </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={r.conference_url || 'https://i-coste.org/'}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn !py-2.5 bg-ink text-paper hover:bg-teal-800"
-                >
-                  <BookOpen size={16} /> Official Conference Site <ArrowUpRight size={14} />
-                </a>
-              </div>
-            </div>
+                {/* Authors Box */}
+                <div className="mt-6 rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Users size={16} className="text-[#00629B] dark:text-sky-400" />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">Authors &amp; Contributors</span>
+                    </div>
+                    <span className="text-xs text-stone-400">Department of CSE, JKKNIU</span>
+                  </div>
 
-            {/* Paper Title */}
-            <div className="mt-6">
-              <p className="label">Accepted Research Paper</p>
-              <h3 className="font-serif text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl md:text-4xl">
-                {r.title}
-              </h3>
-              <p className="mt-2 text-sm text-stone-600">
-                {r.conference}
-              </p>
-            </div>
-
-            {/* Authors Box */}
-            <div className="mt-6 rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Users size={16} className="text-[#00629B] dark:text-sky-400" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">Authors & Contributors</span>
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    <span className="chip text-stone-700">1. {r.author_1}</span>
+                    <span className="chip !border-[#00629B]/40 !bg-[#00629B]/10 font-semibold text-[#00629B] dark:!border-sky-400/40 dark:!bg-sky-400/10 dark:text-sky-300">
+                      ★ 2. {r.author_2 || 'F.R.M Mohiul Haque Bhuiyan (Self)'}
+                    </span>
+                    <span className="chip text-stone-700">3. {r.author_3}</span>
+                  </div>
                 </div>
-                <span className="text-xs text-stone-400">Department of CSE, JKKNIU</span>
-              </div>
 
-              <div className="mt-3 flex flex-wrap gap-2.5">
-                <span className="chip text-stone-700">1. {r.author_1}</span>
-                <span className="chip !border-[#00629B]/40 !bg-[#00629B]/10 font-semibold text-[#00629B] dark:!border-sky-400/40 dark:!bg-sky-400/10 dark:text-sky-300">
-                  ★ 2. {r.author_2 || 'F.R.M Mohiul Haque Bhuiyan (Self)'}
-                </span>
-                <span className="chip text-stone-700">3. {r.author_3}</span>
-              </div>
-            </div>
+                {/* Abstract / Summary */}
+                <div className="mt-6">
+                  <p className="label">Research Abstract &amp; Technical Overview</p>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+                    {r.abstract}
+                  </p>
+                </div>
 
-            {/* Abstract / Summary */}
-            <div className="mt-6">
-              <p className="label">Research Abstract & Technical Overview</p>
-              <p className="mt-2 text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
-                {r.abstract}
-              </p>
-            </div>
+                {/* Tags */}
+                {rTags.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {rTags.map((t) => (
+                      <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
-            {/* Tags */}
-            {tags.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {tags.map((t) => (
-                  <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
-                    #{t}
-                  </span>
-                ))}
-              </div>
-            )}
+                {/* Conference Logistics Bar */}
+                <div className="mt-8 grid grid-cols-1 gap-4 border-t border-stone-200/80 pt-6 sm:grid-cols-3">
+                  <div className="flex items-start gap-3">
+                    <Calendar size={18} className="mt-0.5 shrink-0 text-accent" />
+                    <div>
+                      <p className="label">Conference Dates</p>
+                      <p className="mt-1 text-sm font-semibold text-ink">{r.conference_dates || 'November 1–3, 2026'}</p>
+                      <p className="text-xs text-stone-400">Submission: {r.submission_date}</p>
+                    </div>
+                  </div>
 
-            {/* Conference Logistics & Verification Bar */}
-            <div className="mt-8 grid grid-cols-1 gap-4 border-t border-stone-200/80 pt-6 sm:grid-cols-3">
-              <div className="flex items-start gap-3">
-                <Calendar size={18} className="mt-0.5 shrink-0 text-accent" />
-                <div>
-                  <p className="label">Conference Dates</p>
-                  <p className="mt-1 text-sm font-semibold text-ink">{r.conference_dates || 'November 1–3, 2026'}</p>
-                  <p className="text-xs text-stone-400">Submission: {r.submission_date}</p>
+                  <div className="flex items-start gap-3">
+                    <MapPin size={18} className="mt-0.5 shrink-0 text-rose-500" />
+                    <div>
+                      <p className="label">Venue &amp; Host</p>
+                      <p className="mt-1 text-sm font-semibold text-ink">{r.venue || "Cox's Bazar, Bangladesh"}</p>
+                      <p className="text-xs text-stone-400">Host: {r.host || 'BUBT'}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Award size={18} className="mt-0.5 shrink-0 text-amber-500" />
+                    <div>
+                      <p className="label">Academic Status</p>
+                      <p className="mt-1 text-sm font-semibold text-emerald-600">Accepted for Oral Presentation</p>
+                      <p className="text-xs text-stone-400">IEEE Xplore inclusion follows presentation</p>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </article>
+          </Reveal>
+        )}
 
-              <div className="flex items-start gap-3">
-                <MapPin size={18} className="mt-0.5 shrink-0 text-rose-500" />
-                <div>
-                  <p className="label">Venue & Host</p>
-                  <p className="mt-1 text-sm font-semibold text-ink">{r.venue || "Cox's Bazar, Bangladesh"}</p>
-                  <p className="text-xs text-stone-400">Host: {r.host || 'BUBT'}</p>
+        {/* CARD 2: ELICIT SYSTEMATIC LITERATURE REVIEW & BENCHMARKING */}
+        {(tab === 'all' || tab === 'elicit') && (
+          <Reveal delay={0.08}>
+            <article className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 md:p-10">
+              <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-indigo-500/15 blur-3xl" aria-hidden />
+              <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-purple-500/10 blur-3xl" aria-hidden />
+
+              <div className="relative">
+                {/* Top metadata row */}
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl border border-stone-200 bg-indigo-50/50 shadow-sm">
+                      <ElicitLogo className="h-10 w-10" />
+                    </div>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="label font-bold text-indigo-600 dark:text-indigo-400">Elicit Systematic Review</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+                          <Sparkles size={12} className="animate-pulse" />
+                          Curated by Mohiul Haque Rabby
+                        </span>
+                        <span className="chip !py-0.5 !text-xs font-mono text-stone-600">
+                          {s.paper_count || '7 Foundational Papers'}
+                        </span>
+                      </div>
+                      <p className="mt-1 font-mono text-xs text-stone-400">
+                        Topic: <span className="font-semibold text-stone-700">{s.topic}</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={s.artifact_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn !py-2.5 bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm"
+                    >
+                      <Layers size={16} /> Open Elicit Workspace <ArrowUpRight size={14} />
+                    </a>
+                    <Link
+                      to="/blog/research-label-free-test-time-adaptation-for-intrusion-detection"
+                      className="btn !py-2.5 border border-stone-300 bg-surface hover:border-ink"
+                    >
+                      <FileText size={16} /> Read Survey Analysis <ArrowUpRight size={14} />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Survey Title */}
+                <div className="mt-6">
+                  <p className="label">Systematic Literature Review · AI/ML in Cybersecurity &amp; NIDS</p>
+                  <h3 className="font-serif text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl md:text-4xl">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-stone-600">
+                    Comprehensive study evaluating Source-Free Domain Adaptation (SFDA) and Test-Time Adaptation (TTA) algorithms to resolve generalization drop across evolving network streams.
+                  </p>
+                </div>
+
+                {/* Dataset & Methodology Banner */}
+                <div className="mt-6 rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Shield size={16} className="text-indigo-600 dark:text-indigo-400" />
+                      <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">Core Evaluation Benchmarks &amp; Datasets</span>
+                    </div>
+                    <span className="font-mono text-xs text-stone-500">Cross-Dataset Transfer: CIC-IDS-2018 ↔ UNSW-NB15</span>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-2.5">
+                    <span className="chip !border-indigo-400/40 !bg-indigo-50/40 font-semibold text-indigo-700 dark:text-indigo-300">
+                      CIC-IDS-2018 Benchmark
+                    </span>
+                    <span className="chip !border-indigo-400/40 !bg-indigo-50/40 font-semibold text-indigo-700 dark:text-indigo-300">
+                      UNSW-NB15 Network Flows
+                    </span>
+                    <span className="chip text-stone-700">NF-UNSW-NB15-v3 NetFlow</span>
+                    <span className="chip text-stone-700">Source-Free (No Raw Training PCAPs Retained)</span>
+                    <span className="chip text-stone-700">Label-Free (Zero Ground-Truth at Inference)</span>
+                  </div>
+                </div>
+
+                {/* Abstract / Scope */}
+                <div className="mt-6">
+                  <p className="label">Research Synthesis &amp; Problem Formulation</p>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+                    {s.abstract}
+                  </p>
+                </div>
+
+                {/* 7 Foundational Papers Showcase */}
+                {surveyPapers.length > 0 && (
+                  <div className="mt-8">
+                    <div className="flex items-center justify-between">
+                      <p className="label flex items-center gap-1.5">
+                        <BookOpen size={13} className="text-indigo-600" /> Curated Benchmark Papers (7)
+                      </p>
+                      <a
+                        href={s.artifact_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+                      >
+                        View Interactive Matrix on Elicit ↗
+                      </a>
+                    </div>
+
+                    <div className="mt-3 divide-y divide-stone-200/70 overflow-hidden rounded-2xl border border-stone-200/80 bg-surface">
+                      {surveyPapers.map((p, idx) => (
+                        <div key={p.title} className="group p-4 transition hover:bg-stone-50/80 sm:p-5">
+                          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                            <div className="flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-xs font-bold text-stone-400">P-{String(idx + 1).padStart(2, '0')}</span>
+                                <span className="rounded bg-stone-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                                  {p.venue} · {p.year}
+                                </span>
+                              </div>
+                              <h4 className="mt-1.5 font-serif text-base font-bold text-ink sm:text-lg">
+                                {p.title}
+                              </h4>
+                              <p className="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
+                                <span className="font-semibold text-stone-700">Finding:</span> {p.takeaway}
+                              </p>
+                            </div>
+
+                            <a
+                              href={p.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex shrink-0 items-center gap-1 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:border-indigo-500 hover:text-indigo-600"
+                            >
+                              <span>View Paper</span>
+                              <ExternalLink size={12} />
+                            </a>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Tags */}
+                {sTags.length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {sTags.map((t) => (
+                      <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Verification Bar */}
+                <div className="mt-8 grid grid-cols-1 gap-4 border-t border-stone-200/80 pt-6 sm:grid-cols-3">
+                  <div className="flex items-start gap-3">
+                    <Layers size={18} className="mt-0.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                    <div>
+                      <p className="label">Research Artifact</p>
+                      <p className="mt-1 text-sm font-semibold text-ink">Elicit Systematic Review</p>
+                      <p className="text-xs text-stone-400">Artifact ID: bb8bde41-b4ae</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Shield size={18} className="mt-0.5 shrink-0 text-emerald-600" />
+                    <div>
+                      <p className="label">Target Domain</p>
+                      <p className="mt-1 text-sm font-semibold text-ink">Network Intrusion Detection</p>
+                      <p className="text-xs text-stone-400">Cybersecurity &amp; Autonomous ML</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <FileText size={18} className="mt-0.5 shrink-0 text-amber-500" />
+                    <div>
+                      <p className="label">Full Writeup</p>
+                      <Link to="/blog/research-label-free-test-time-adaptation-for-intrusion-detection" className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">
+                        Read on Portfolio Blog <ArrowUpRight size={13} />
+                      </Link>
+                      <p className="text-xs text-stone-400">In-depth technical breakdown</p>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3">
-                <Award size={18} className="mt-0.5 shrink-0 text-amber-500" />
-                <div>
-                  <p className="label">Academic Status</p>
-                  <p className="mt-1 text-sm font-semibold text-emerald-600">Accepted for Oral Presentation</p>
-                  <p className="text-xs text-stone-400">IEEE Xplore inclusion follows presentation</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </Reveal>
+            </article>
+          </Reveal>
+        )}
+      </div>
     </Wrap>
   )
 }

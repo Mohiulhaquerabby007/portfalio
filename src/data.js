@@ -17,6 +17,8 @@ export const ORGANIZATIONS = raw.organizations
 export const PROJECTS = raw.projects
 export const ICPC = raw.icpc
 export const RESEARCH = raw.research
+export const SURVEY = raw.survey
+export const SURVEY_PAPERS = raw.survey_papers
 
 // First row of the Education table = current degree; its score ("CGPA 3.65") feeds the ring in the Overview tile.
 export const OVERVIEW = {

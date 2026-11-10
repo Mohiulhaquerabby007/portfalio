@@ -139,12 +139,12 @@ async function fetchLocal(dir) {
           file: rel,
           md,
           user: 'Mohiulhaquerabby007',
-          repo: 'portfolio',
+          repo: 'portfalio',
           branch: 'main',
           fallbackDate: new Date().toISOString(),
         })
         if (built) {
-          posts.push({ ...built.post, source: 'github', url: `https://github.com/Mohiulhaquerabby007/portfolio/blob/main/posts/${rel}` })
+          posts.push({ ...built.post, source: 'github', url: `https://github.com/Mohiulhaquerabby007/portfalio/blob/main/posts/${rel}` })
           bodies[built.post.slug] = built.body
         }
       }
