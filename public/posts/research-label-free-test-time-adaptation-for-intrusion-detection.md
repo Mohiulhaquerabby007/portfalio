@@ -57,6 +57,4 @@ From our comparative analysis of these methodologies:
 
 ---
 
-> [!NOTE]
-> The complete systematic literature review, citation network, and comparative data are cataloged in our interactive workspace:
-> **[View Interactive Elicit Collection ↗](https://elicit.com/artifact/bb8bde41-b4ae-4be7-af38-6bde22e144f0?share_ref=ab137438-65d9-4dd0-9348-aeca6e138f7d)**
+> **Interactive Workspace:** The complete systematic literature review, citation network, and comparative data are cataloged in the [interactive Elicit collection ↗](https://elicit.com/artifact/bb8bde41-b4ae-4be7-af38-6bde22e144f0?share_ref=ab137438-65d9-4dd0-9348-aeca6e138f7d).

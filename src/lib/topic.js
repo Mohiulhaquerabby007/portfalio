@@ -1,8 +1,10 @@
-import { Bug, Code2, Cpu, Eye, FileSearch, FileText, Globe, KeyRound, Target, Terminal } from 'lucide-react'
+import { BookOpen, Bug, Code2, Cpu, Database, Eye, FileSearch, FileText, Globe, KeyRound, Target, Terminal } from 'lucide-react'
 
 // Detects what a writeup is about from its title / tags / event, so the generated cover is relevant to the post.
 // First match wins, so keep the more specific topics first.
 const TOPICS = [
+  { key: 'research', label: 'AI & Research', Icon: BookOpen, hue: 258, re: /\bresearch\b|nids|banglabert|adaptation|survey|machine.learning|\bnlp\b|elicit/ },
+  { key: 'systems', label: 'Systems & OOP', Icon: Database, hue: 198, re: /\bsystem|\bdatabase|\bsql\b|\bjava\b|\boop\b|software.engineering|mvc/ },
   { key: 'bounty', label: 'Bug bounty', Icon: Target, hue: 18, re: /bounty|hackerone|bugcrowd|intigriti|\bcve\b|disclos/ },
   { key: 'crypto', label: 'Crypto', Icon: KeyRound, hue: 268, re: /crypto|\brsa\b|\baes\b|cipher|\bxor\b|hash|\becc\b|diffie|signature|encrypt/ },
   { key: 'pwn', label: 'Pwn', Icon: Bug, hue: 350, re: /\bpwn|\brop\b|ret2|overflow|shellcode|\bheap\b|format string|exploit(ation)? dev|\bgot\b/ },

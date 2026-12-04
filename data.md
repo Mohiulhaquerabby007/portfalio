@@ -16,7 +16,7 @@
 ## Profile
 - name: Mohiul Haque Rabby
 - handle: Mohiul_Rabby
-- subtitle: Software Engineer | Competitive Programmer | Problem Solver
+- subtitle: Software Engineer | AI & Systems Researcher | Competitive Programmer
 - location: Mymensingh, Bangladesh
 - university: Jatiya Kabi Kazi Nazrul Islam University, Trishal, Mymensingh
 - github: https://github.com/Mohiulhaquerabby007
@@ -37,53 +37,53 @@
 ## Hero
 <!-- display_name is the huge outlined name behind your photo (first word / second word go on two lines on phones). -->
 - display_name: Mohiul Rabby
-- tagline: Codeforces Max 1128 · Executive at Mid-Day Programming Club · CSE at JKKNIU.
+- tagline: 2× IEEE Accepted Author · ICPC Asia Dhaka Regionalist · Executive at Mid-Day Programming Club, JKKNIU.
 
 ## Summary
-It has always been my passion to learn new things, explore new ideas, and focus on self-development. I have consistently sought every available opportunity to improve my skills. Computer Science & Engineering undergraduate at Jatiya Kabi Kazi Nazrul Islam University (JKKNIU), passionate about software engineering, algorithmic problem solving, and building robust systems. Active competitive programmer with 337+ problems solved on Codeforces (max rating 1128) and Executive at Mid-Day Programming Club, JKKNIU. Dedicated to pursuing technical excellence with sincerity, honesty, and hard work.
+Computer Science & Engineering undergraduate at Jatiya Kabi Kazi Nazrul Islam University (JKKNIU) working across applied NLP, embedded IoT systems, and competitive programming. Co-author of two peer-reviewed IEEE conference papers accepted for oral presentation (IEEE ICCIT 2026 & IEEE i-COSTE 2026), ICPC Asia Dhaka Regionalist (Rank 199 with JKKNIU Picnic Team), Codeforces competitor (max rating 1128, 337+ solves), and Executive at the Mid-Day Programming Club, JKKNIU.
 
 ## Overview
 <!-- Text for the tiles in the About / Overview section. The Education tile also reads the first row of the Education table. -->
-- title: Software engineer by passion, problem solver by discipline.
+- title: Systems builder, published researcher, algorithmic competitor.
 - degree: B.Sc. in CSE
 - cgpa_max: 4
 - leadership_role: Executive
 - leadership_text: Mid-Day Programming Club, JKKNIU — organizing programming contests, mentoring students & technical leadership.
 - cp_title: Codeforces max rating 1128 · 337+ solves
-- cp_text: Solved 337 problems on Codeforces · Active competitor in Div. 2 / Div. 3 rounds & CPS Academy Batch-3.
+- cp_text: ICPC Asia Dhaka Regionalist (#199 / 1,717 teams) · Active in Div. 2 / Div. 3 & CPS Academy Batch-3.
 
 ## Stats
 <!-- Value can be a number, or a number with a suffix (550+). Write "auto" to count every contest listed below. -->
 | Value | Label |
 |---|---|
+| 2 | IEEE papers accepted (Oral) |
 | 337+ | Codeforces problems solved |
 | 1128 | Codeforces max rating |
-| 500+ | LinkedIn professional connections |
-| auto | Contests & achievements listed |
+| auto | Contests & milestones listed |
 
 ## Skills
 ### Languages
-C, C++, Java, Python, SQL, JavaScript, HTML5/CSS3, TypeScript
+C, C++, Java, Python, SQL, JavaScript, TypeScript
+
+### AI & Embedded
+PyTorch, BanglaBERT, scikit-learn, NLP, ESP32-S3, IoT Systems
 
 ### Tools
-Git, GitHub, VS Code, IntelliJ IDEA, Code::Blocks, Linux CLI, Cisco Packet Tracer, MySQL, Replit
+Git, GitHub, VS Code, IntelliJ IDEA, Linux CLI, MySQL, Cisco Packet Tracer
 
-### Security
-TryHackMe, HackTheBox, Web Security, System Security, Network Basics
-
-### Operating systems
-Linux (Ubuntu), Windows
+### Security & OS
+TryHackMe, HackTheBox, Web Security, Network Basics, Linux (Ubuntu), Windows
 
 ## Medals
 <!-- Tier is one of: gold, silver, bronze, teal, indigo. Rank is the short text printed on the medal. -->
 | Tier | Rank | Title | Subtitle |
 |---|---|---|---|
-| gold | 5.00 | HSC GPA 5.00 | Agricultural Univ. College |
-| gold | 5.00 | SSC GPA 5.00 | Shaheed Smriti Bidyapeeth |
-| gold | 5.00 | JSC GPA 5.00 | Shaheed Smriti Bidyapeeth |
-| indigo | 1128 | Codeforces Rating | Max Rating · 337 Solved |
+| gold | 2× | IEEE Accepted (Oral) | ICCIT 2026 & i-COSTE 2026 |
+| teal | #199 | ICPC Dhaka Regional | Preliminary · 1,717 Teams |
+| indigo | 1128 | Codeforces Rating | Max Rating · 337+ Solved |
+| gold | 3.80 | B.Sc. CSE CGPA | JKKNIU (Ongoing) |
 | teal | Exec | Mid-Day Prog. Club | Executive Leadership |
-| bronze | Batch-3 | CPS Academy CP | Competitive Programming |
+| bronze | 5.00 | HSC Board GPA | Agricultural Univ. College |
 
 ## Contests
 <!-- Newest first is not required — the site sorts them by year. Keep the three sub-headings. -->

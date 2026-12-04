@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { animate, motion, useInView } from 'framer-motion'
 import {
-  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, CheckCircle2, ClipboardCheck, Clock, Database, ExternalLink, FileText, Flame, Landmark, Layers, GraduationCap, Github, Linkedin, Mail, MapPin,
+  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, Check, CheckCircle2, ClipboardCheck, Clock, Copy, Cpu, Database, ExternalLink, FileText, Flame, Landmark, Layers, GraduationCap, Github, Linkedin, Mail, MapPin,
   Send, Smartphone, Shield, Sparkles, Trophy, Users, Wrench, Code2, Monitor, Terminal, Phone,
 } from 'lucide-react'
 import {
@@ -151,7 +151,7 @@ function Ring({ value, max, label }) {
   )
 }
 
-const SKILL_ICON = { sec: Shield, tool: Wrench, dev: Code2, os: Monitor }
+const SKILL_ICON = { sec: Shield, security_os: Shield, tool: Wrench, dev: Code2, os: Monitor, ai_embedded: Cpu }
 
 export const About = () => (
   <Wrap id="about" num="01" kicker="Overview" title={OVERVIEW.title}>
@@ -191,7 +191,7 @@ export const About = () => (
         <Tile id="skills" label="Skills & tooling" className="h-full">
           <div className="grid gap-5 sm:grid-cols-2">
             {SKILL_GROUPS.map((g) => {
-              const Icon = SKILL_ICON[g.key]
+              const Icon = SKILL_ICON[g.key] || Code2
               return (
                 <div key={g.key}>
                   <h3 className="flex items-center gap-2 text-sm font-semibold"><Icon size={15} style={{ color: GROUP_COLOR[g.key] }} />{g.title}</h3>
@@ -260,7 +260,7 @@ function Medal({ tier, top, title, sub }) {
         <path d="M30 0h16l10 38H36z" fill={`url(#r${id})`} /><path d="M70 0H54L44 38h20z" fill={`url(#r${id})`} opacity=".85" />
         <circle cx="50" cy="78" r="38" fill={`url(#g${id})`} />
         <circle cx="50" cy="78" r="31" fill="none" stroke={l} strokeOpacity=".7" strokeWidth="1.5" strokeDasharray="2 3" />
-        <text x="50" y="86" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="800" fontSize={top.length > 4 ? 15 : 24} fill={d}>{top}</text>
+        <text x="50" y="86" textAnchor="middle" fontFamily="Fraunces, serif" fontWeight="800" fontSize={top.length > 5 ? 13 : top.length > 4 ? 15 : 22} fill={d}>{top}</text>
       </svg>
       <p className="mt-2 text-sm font-semibold leading-tight">{title}</p>
       <p className="mt-0.5 text-xs text-stone-500">{sub}</p>
@@ -270,11 +270,11 @@ function Medal({ tier, top, title, sub }) {
 
 const yearOf = (d) => (d.match(/20\d\d/g) || ['—']).slice(-1)[0]
 const IMPACT = {
-  CRITICAL: 'bg-red-500/15 text-red-500',
-  HIGH: 'bg-orange-500/15 text-orange-500',
-  MEDIUM: 'bg-amber-500/15 text-amber-600',
-  LOW: 'bg-sky-500/15 text-sky-500',
-  INFO: 'bg-stone-500/15 text-stone-500',
+  CRITICAL: 'bg-red-500/15 text-red-700 dark:text-red-400',
+  HIGH: 'bg-orange-500/15 text-orange-700 dark:text-orange-400',
+  MEDIUM: 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+  LOW: 'bg-sky-500/15 text-sky-700 dark:text-sky-400',
+  INFO: 'bg-stone-500/15 text-stone-600',
 }
 const impactOf = (r) => {
   const n = parseInt(r, 10)
@@ -284,7 +284,7 @@ const impactOf = (r) => {
   if (!Number.isNaN(n)) return 'LOW'
   return 'INFO'
 }
-const FILTERS = [['all', 'All'], ['national', 'National CTF'], ['international', 'International CTF'], ['programming', 'Programming']]
+const FILTERS = [['all', 'All'], ['national', 'National Contests'], ['international', 'Security & Global'], ['programming', 'Programming']]
 
 function Findings() {
   const [f, setF] = useState('all')
@@ -302,8 +302,8 @@ function Findings() {
     <div className="mt-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label">Findings log</p>
-          <h3 className="font-serif text-2xl font-semibold md:text-3xl">Every contest, rated by impact</h3>
+          <p className="label">Competition log</p>
+          <h3 className="font-serif text-2xl font-semibold md:text-3xl">Contest history &amp; standings</h3>
         </div>
         <div role="tablist" className="flex flex-wrap gap-2">
           {FILTERS.map(([k, l]) => (
@@ -346,7 +346,7 @@ function Findings() {
 }
 
 export const Achievements = () => (
-  <Wrap id="achievements" num="02" kicker="Achievements" title="Podiums, bounties and finals." intro="The highlights on the wall — and every contest in the findings log below.">
+  <Wrap id="achievements" num="02" kicker="Achievements" title="Contests, milestones & highlights." intro="Research, academic, and programming distinctions on the wall — with competition records logged below.">
     <Reveal>
       <div className="rounded-3xl border border-stone-200 bg-surface px-4 pb-6 pt-8 md:px-8">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
@@ -396,10 +396,34 @@ const parsePaperAuthors = (paper) => {
     .map((name) => ({ name, email: '', isSelf: name.toLowerCase().includes(selfNeedle) }))
 }
 
+const formatBibTeX = (paper, authors) => {
+  const year = (paper.conference_dates || '').match(/20\d\d/)?.[0] || '2026'
+  const key = (paper.paper_id || paper.id || 'paper').replace(/[^a-zA-Z0-9]+/g, '_')
+  const authorLine = authors.map((a) => a.name.replace(/\s*\(Mohiul Haque Rabby\)/g, '')).join(' and ')
+  return [
+    `@inproceedings{${key},`,
+    `  author    = {${authorLine}},`,
+    `  title     = {${paper.title}},`,
+    `  booktitle = {${paper.conference}},`,
+    `  year      = {${year}},`,
+    `  note      = {${paper.status || 'Accepted'}; Paper ID: ${paper.paper_id}}`,
+    `}`,
+  ].join('\n')
+}
+
 const IeeePaperCard = ({ paper, delay = 0 }) => {
+  const [copied, setCopied] = useState(false)
   const tags = paper.tags ? paper.tags.split(',').map((t) => t.trim()).filter(Boolean) : []
   const authors = parsePaperAuthors(paper)
   const hasEmails = authors.some((a) => a.email)
+
+  const copyBibtex = async () => {
+    try {
+      await navigator.clipboard.writeText(formatBibTeX(paper, authors))
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch { /* clipboard blocked */ }
+  }
 
   return (
     <Reveal delay={delay}>
@@ -416,8 +440,8 @@ const IeeePaperCard = ({ paper, delay = 0 }) => {
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="label font-bold text-[#00629B] dark:text-sky-400">{paper.conference_short}</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600">
+                  <span className="label font-bold !text-[#00629B] dark:!text-sky-400">{paper.conference_short}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                     {paper.status || 'Accepted'}
                   </span>
@@ -432,6 +456,14 @@ const IeeePaperCard = ({ paper, delay = 0 }) => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={copyBibtex}
+                className="btn !py-2.5 border border-stone-300 bg-surface text-stone-700 hover:border-ink"
+              >
+                {copied ? <Check size={15} className="text-emerald-500" /> : <Copy size={15} />}
+                {copied ? 'BibTeX Copied' : 'Cite BibTeX'}
+              </button>
               <a
                 href={paper.conference_url}
                 target="_blank"
@@ -519,7 +551,7 @@ const IeeePaperCard = ({ paper, delay = 0 }) => {
           {tags.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2">
               {tags.map((t) => (
-                <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700">
                   #{t}
                 </span>
               ))}
@@ -685,13 +717,13 @@ export const Research = () => {
                 {/* Top metadata row */}
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl border border-stone-200 bg-indigo-50/50 shadow-sm">
+                    <div className="grid h-14 w-14 place-items-center rounded-2xl border border-stone-200 bg-stone-50 shadow-sm">
                       <ElicitLogo className="h-10 w-10" />
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="label font-bold text-indigo-600 dark:text-indigo-400">Elicit Systematic Review</span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+                        <span className="label font-bold !text-indigo-600 dark:!text-indigo-400">Elicit Systematic Review</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
                           <Sparkles size={12} className="animate-pulse" />
                           Curated by Mohiul Haque Rabby
                         </span>
@@ -745,10 +777,10 @@ export const Research = () => {
                   </div>
 
                   <div className="mt-3 flex flex-wrap gap-2.5">
-                    <span className="chip !border-indigo-400/40 !bg-indigo-50/40 font-semibold text-indigo-700 dark:text-indigo-300">
+                    <span className="chip !border-indigo-500/30 !bg-indigo-500/10 font-semibold text-indigo-700 dark:text-indigo-300">
                       CIC-IDS-2018 Benchmark
                     </span>
-                    <span className="chip !border-indigo-400/40 !bg-indigo-50/40 font-semibold text-indigo-700 dark:text-indigo-300">
+                    <span className="chip !border-indigo-500/30 !bg-indigo-500/10 font-semibold text-indigo-700 dark:text-indigo-300">
                       UNSW-NB15 Network Flows
                     </span>
                     <span className="chip text-stone-700">NF-UNSW-NB15-v3 NetFlow</span>
@@ -789,7 +821,7 @@ export const Research = () => {
                             <div className="flex-1">
                               <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-mono text-xs font-bold text-stone-400">P-{String(idx + 1).padStart(2, '0')}</span>
-                                <span className="rounded bg-stone-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                                <span className="rounded bg-stone-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-stone-700">
                                   {p.venue} · {p.year}
                                 </span>
                               </div>
@@ -821,7 +853,7 @@ export const Research = () => {
                 {sTags.length > 0 && (
                   <div className="mt-6 flex flex-wrap gap-2">
                     {sTags.map((t) => (
-                      <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                      <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700">
                         #{t}
                       </span>
                     ))}
@@ -1009,30 +1041,24 @@ export const CompetitiveProgramming = () => {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Users size={16} className="text-accent" />
-                    <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">Team Roster</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">Team Registration</span>
                   </div>
-                  <span className="text-xs text-stone-400">3 Contestants · 1 Coach</span>
+                  <span className="font-mono text-xs text-stone-400">Team ID {icpc.team_id || '1112902'} · JKKNIU</span>
                 </div>
 
                 <div className="mt-3 flex flex-wrap gap-2">
                   <span className="chip !border-accent/40 !bg-accent-soft/40 font-semibold text-accent-dark">
                     ★ {icpc.member_1 || 'Mohiul Haque Rabby'}
                   </span>
-                  {icpc.member_2 && (
-                    <span className="chip border-dashed text-stone-600">
-                      {icpc.member_2}
-                    </span>
+                  {[icpc.member_2, icpc.member_3]
+                    .filter((m) => m && !/\[needs verification\]/i.test(m))
+                    .map((m) => (
+                      <span key={m} className="chip text-stone-600">{m}</span>
+                    ))}
+                  {icpc.coach && !/\[needs verification\]/i.test(icpc.coach) && (
+                    <span className="chip text-stone-500">Coach: {icpc.coach}</span>
                   )}
-                  {icpc.member_3 && (
-                    <span className="chip border-dashed text-stone-600">
-                      {icpc.member_3}
-                    </span>
-                  )}
-                  {icpc.coach && (
-                    <span className="chip border-dashed text-stone-500">
-                      Coach: {icpc.coach}
-                    </span>
-                  )}
+                  <span className="chip text-stone-600">Rank #{icpc.rank} / {icpc.total_teams || '1717'}</span>
                 </div>
 
                 <p className="mt-3 text-xs text-stone-500">
@@ -1212,9 +1238,10 @@ const PROJECT_ICON = [Database, Activity, Landmark, Terminal]
 
 export const Projects = () => (
   <Wrap id="projects" num="05" kicker="Case studies" title="Things I've built.">
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-2">
       {PROJECTS.map((p, i) => {
         const Icon = PROJECT_ICON[i % PROJECT_ICON.length]
+        const isRepo = p.github.replace(/\/$/, '').split('/').length > 4
         return (
           <Reveal key={p.title} delay={i * 0.07} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-stone-200 bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-stone-900/10">
@@ -1227,7 +1254,9 @@ export const Projects = () => (
                 <h3 className="font-serif text-xl font-semibold">{p.title}</h3>
                 <p className="mt-2 text-sm text-stone-600">{p.desc}</p>
                 <div className="mt-4 flex flex-wrap gap-2">{p.tags.map((t) => <span key={t} className="rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700">{t}</span>)}</div>
-                <a href={p.github} target="_blank" rel="noreferrer" className="mt-auto inline-flex w-fit pt-5 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-dark"><Github size={15} /> View code <ArrowUpRight size={14} /></a>
+                <a href={p.github} target="_blank" rel="noreferrer" className="mt-auto inline-flex w-fit pt-5 items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-dark">
+                  <Github size={15} /> {isRepo ? 'View code' : 'GitHub profile'} <ArrowUpRight size={14} />
+                </a>
               </div>
             </article>
           </Reveal>
@@ -1237,7 +1266,7 @@ export const Projects = () => (
   </Wrap>
 )
 
-/* ───────── § 05 Contact ───────── */
+/* ───────── § 08 Contact ───────── */
 export function Contact() {
   const [f, setF] = useState({ name: '', email: '', msg: '' })
   const [sent, setSent] = useState(false)
@@ -1258,9 +1287,9 @@ export function Contact() {
         <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-accent/30 blur-3xl" aria-hidden />
         <div className="relative grid gap-10 md:grid-cols-2">
           <div>
-            <p className="kicker !text-teal-200 before:!bg-teal-200">§ 07 / End of report</p>
-            <h2 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">Let's talk software, algorithms or systems.</h2>
-            <p className="mt-4 max-w-md text-stone-400">Open to software engineering opportunities, internships, problem solving collaborations, and open-source development.</p>
+            <p className="kicker !text-teal-200 before:!bg-teal-200">§ 08 / End of report</p>
+            <h2 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">Let's build software, research, or systems.</h2>
+            <p className="mt-4 max-w-md text-stone-400">Open to software engineering roles, AI/NLP &amp; IoT research collaborations, and algorithmic engineering teams.</p>
             <div className="mt-8 space-y-2">
               <a href={`mailto:${PROFILE.email}`} className="flex max-w-full items-center gap-2 text-[15px] font-semibold text-teal-200 underline-offset-4 hover:underline sm:text-lg"><Mail size={18} /> {PROFILE.email}</a>
               {PROFILE.phone && <a href={`tel:${PROFILE.phone}`} className="flex items-center gap-2 font-mono text-sm text-teal-100 hover:text-white"><Phone size={16} /> {PROFILE.phone} {PROFILE.phone_alt ? `· ${PROFILE.phone_alt}` : ''}</a>}

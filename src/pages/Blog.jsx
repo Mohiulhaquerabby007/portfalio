@@ -134,8 +134,8 @@ export default function Blog() {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-24 pt-28 md:pt-36">
       <p className="kicker">Blog</p>
-      <h1 className="h2 max-w-3xl">Writeups &amp; notes from the field.</h1>
-      <p className="mt-3 max-w-2xl text-stone-600">CTF writeups, bug-bounty notes and write-ups pulled live from Medium and GitHub into one dashboard.</p>
+      <h1 className="h2 max-w-3xl">Engineering notes &amp; research writeups.</h1>
+      <p className="mt-3 max-w-2xl text-stone-600">Deep-dives across competitive programming, applied AI/ML research, and software engineering.</p>
 
       {status === 'loading' && <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-busy>{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-44 animate-pulse rounded-3xl bg-stone-100" />)}</div>}
 

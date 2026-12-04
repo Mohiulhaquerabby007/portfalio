@@ -49,8 +49,8 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
 }
 @keyframes fly {
   0%   { transform: translate(-50%, -50%) scale(.12); opacity: 0; }
-  10%  { opacity: 1; }
-  70%  { opacity: .75; }
+  10%  { opacity: .45; }
+  70%  { opacity: .35; }
   100% { transform: translate(calc(-50% + var(--tx) * var(--k)), calc(-50% + var(--ty) * var(--k))) scale(2.8); opacity: 0; }
 }
 .photo-fade { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }

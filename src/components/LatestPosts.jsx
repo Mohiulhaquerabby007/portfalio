@@ -37,7 +37,7 @@ export default function LatestPosts() {
   const posts = data?.posts.slice(0, LIMIT) ?? []
 
   return (
-    <Wrap id="blog" num="05" kicker="Blog" title="Latest writeups.">
+    <Wrap id="blog" num="07" kicker="Blog" title="Latest writeups.">
       {status === 'loading' && <div className="grid gap-4 md:grid-cols-3" aria-busy>{[0, 1, 2].map((i) => <div key={i} className="h-44 animate-pulse rounded-3xl bg-stone-100" />)}</div>}
       {status !== 'loading' && posts.length === 0 && <p className="text-stone-500">No writeups published yet — check back soon.</p>}
 

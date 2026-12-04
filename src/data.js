@@ -28,8 +28,8 @@ export const OVERVIEW = {
   orgCount: new Set(raw.organizations.map((o) => o.org)).size,
 }
 
-// Colours for the skill groups (security / tools / languages / OS). Unknown groups get a neutral grey.
-const COLORS = { sec: '#2563eb', tool: '#6366f1', dev: '#0f766e', os: '#b45309' }
+// Colours for the skill groups. Unknown groups get a neutral grey.
+const COLORS = { sec: '#2563eb', security_os: '#2563eb', tool: '#6366f1', dev: '#0f766e', os: '#b45309', ai_embedded: '#0284c7' }
 export const GROUP_COLOR = new Proxy(COLORS, { get: (t, k) => t[k] || '#64748b' })
 
 // Navigation (layout, not content).
