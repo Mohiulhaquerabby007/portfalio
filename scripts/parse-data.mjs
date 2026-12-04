@@ -109,6 +109,7 @@ export function parseData(raw, file = 'data.md') {
     organizations: parseTable(need(s, 'leadership', file).body, ['Role', 'Organization', 'Period'], file, 'Leadership').map((r) => ({ role: r.role, org: r.organization, period: r.period })),
     icpc: s.icpc ? parseKV(s.icpc.body, file) : null,
     research: s.research ? parseKV(s.research.body, file) : null,
+    research_iccit: s.research_iccit ? parseKV(s.research_iccit.body, file) : null,
     survey: s.survey ? parseKV(s.survey.body, file) : null,
     survey_papers: s.survey_papers ? parseTable(s.survey_papers.body, ['Title', 'Venue', 'Year', 'Takeaway', 'Link'], file, 'Survey Papers').map((r) => ({
       title: r.title,

@@ -17,6 +17,7 @@ export const ORGANIZATIONS = raw.organizations
 export const PROJECTS = raw.projects
 export const ICPC = raw.icpc
 export const RESEARCH = raw.research
+export const RESEARCH_ICCIT = raw.research_iccit
 export const SURVEY = raw.survey
 export const SURVEY_PAPERS = raw.survey_papers
 

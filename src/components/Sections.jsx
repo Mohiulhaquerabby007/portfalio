@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import {
   CERTIFICATIONS, CONTACT_EMAIL, CONTESTS, COURSES, EDUCATION, GROUP_COLOR, HERO, ICPC, MEDALS, ORGANIZATIONS, OVERVIEW, PROFILE, PROJECTS,
-  RESEARCH, SKILLS, SKILL_GROUPS, STATS, SURVEY, SURVEY_PAPERS,
+  RESEARCH, RESEARCH_ICCIT, SKILLS, SKILL_GROUPS, STATS, SURVEY, SURVEY_PAPERS,
 } from '../data'
 
 export const CodeforcesIcon = ({ size = 16, className = '' }) => (
@@ -381,18 +381,203 @@ export const ElicitLogo = ({ className = 'h-10 w-10' }) => (
   </svg>
 )
 
+const parsePaperAuthors = (paper) => {
+  const selfNeedle = (paper.highlight_author || 'Mohiul Haque').toLowerCase()
+  if (paper.authors) {
+    return paper.authors.split(';').map((raw) => {
+      const m = raw.trim().match(/^(.+?)(?:\s*<([^>]+)>)?$/)
+      const name = m ? m[1].trim() : raw.trim()
+      const email = m?.[2]?.trim() || ''
+      return { name, email, isSelf: name.toLowerCase().includes(selfNeedle) }
+    }).filter((a) => a.name)
+  }
+  return [paper.author_1, paper.author_2, paper.author_3]
+    .filter(Boolean)
+    .map((name) => ({ name, email: '', isSelf: name.toLowerCase().includes(selfNeedle) }))
+}
+
+const IeeePaperCard = ({ paper, delay = 0 }) => {
+  const tags = paper.tags ? paper.tags.split(',').map((t) => t.trim()).filter(Boolean) : []
+  const authors = parsePaperAuthors(paper)
+  const hasEmails = authors.some((a) => a.email)
+
+  return (
+    <Reveal delay={delay}>
+      <article className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 md:p-10">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#00629B]/15 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+
+        <div className="relative">
+          {/* Top metadata row */}
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="grid h-14 w-14 place-items-center rounded-2xl border border-stone-200 bg-stone-50 shadow-sm">
+                <IeeeEmblem className="h-10 w-10" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="label font-bold text-[#00629B] dark:text-sky-400">{paper.conference_short}</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                    {paper.status || 'Accepted'}
+                  </span>
+                  <span className="chip !py-0.5 !text-xs font-mono text-stone-600">
+                    {paper.paper_type || 'Full Research Paper'}
+                  </span>
+                </div>
+                <p className="mt-1 font-mono text-xs text-stone-400">
+                  Paper ID: <span className="font-semibold text-stone-700">{paper.paper_id}</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={paper.conference_url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn !py-2.5 bg-ink text-paper hover:bg-teal-800"
+              >
+                <BookOpen size={16} /> Official Conference Site <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </div>
+
+          {/* Paper Title */}
+          <div className="mt-6">
+            <p className="label">{paper.kicker_line || 'Accepted Research Paper'}</p>
+            <h3 className="font-serif text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl md:text-4xl">
+              {paper.title}
+            </h3>
+            <p className="mt-2 text-sm text-stone-600">
+              {paper.conference}
+            </p>
+          </div>
+
+          {/* Authors Box */}
+          <div className="mt-6 rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Users size={16} className="text-[#00629B] dark:text-sky-400" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">Authors &amp; Contributors</span>
+              </div>
+              {paper.department && <span className="text-xs text-stone-400">{paper.department}</span>}
+            </div>
+
+            {hasEmails ? (
+              <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                {authors.map((a, idx) => (
+                  <div
+                    key={a.name}
+                    className={`rounded-xl border px-3.5 py-2.5 text-xs ${
+                      a.isSelf
+                        ? 'border-[#00629B]/40 bg-[#00629B]/10 text-[#00629B] dark:border-sky-400/40 dark:bg-sky-400/10 dark:text-sky-300'
+                        : 'border-stone-200/80 bg-surface text-stone-700'
+                    }`}
+                  >
+                    <p className={`truncate font-semibold ${a.isSelf ? 'text-[#00629B] dark:text-sky-300' : 'text-ink'}`}>
+                      {a.isSelf ? `★ ${idx + 1}. ` : `${idx + 1}. `}{a.name}
+                    </p>
+                    {a.email && (
+                      <a
+                        href={`mailto:${a.email}`}
+                        className="mt-0.5 block truncate font-mono text-[11px] text-stone-500 transition hover:text-accent hover:underline"
+                      >
+                        {a.email}
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {authors.map((a, idx) => (
+                  <span
+                    key={a.name}
+                    className={
+                      a.isSelf
+                        ? 'chip !border-[#00629B]/40 !bg-[#00629B]/10 font-semibold text-[#00629B] dark:!border-sky-400/40 dark:!bg-sky-400/10 dark:text-sky-300'
+                        : 'chip text-stone-700'
+                    }
+                  >
+                    {a.isSelf ? `★ ${idx + 1}. ` : `${idx + 1}. `}{a.name}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Abstract / Summary */}
+          <div className="mt-6">
+            <p className="label">Research Abstract &amp; Technical Overview</p>
+            <p className="mt-2 text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+              {paper.abstract}
+            </p>
+          </div>
+
+          {/* Tags */}
+          {tags.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {tags.map((t) => (
+                <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                  #{t}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Conference Logistics Bar */}
+          <div className="mt-8 grid grid-cols-1 gap-4 border-t border-stone-200/80 pt-6 sm:grid-cols-3">
+            <div className="flex items-start gap-3">
+              <Calendar size={18} className="mt-0.5 shrink-0 text-accent" />
+              <div>
+                <p className="label">Conference Dates</p>
+                <p className="mt-1 text-sm font-semibold text-ink">{paper.conference_dates}</p>
+                {paper.submission_date && <p className="text-xs text-stone-400">{paper.submission_date}</p>}
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <MapPin size={18} className="mt-0.5 shrink-0 text-rose-500" />
+              <div>
+                <p className="label">Venue &amp; Host</p>
+                <p className="mt-1 text-sm font-semibold text-ink">{paper.venue}</p>
+                {paper.host && <p className="text-xs text-stone-400">Host: {paper.host}</p>}
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <Award size={18} className="mt-0.5 shrink-0 text-amber-500" />
+              <div>
+                <p className="label">Academic Status</p>
+                <p className="mt-1 text-sm font-semibold text-emerald-600">{paper.academic_status || 'Accepted for Oral Presentation'}</p>
+                <p className="text-xs text-stone-400">{paper.status_note || 'IEEE Xplore inclusion follows presentation'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </Reveal>
+  )
+}
+
 /* ───────── § 03 Research & Publications ───────── */
 export const Research = () => {
   const [tab, setTab] = useState('all')
 
-  const r = RESEARCH || {
+  const icostePaper = RESEARCH || {
+    id: 'icoste',
     title: 'IoT-Based Low-Cost Intelligent Air-Quality Monitoring and Self-Calibrated Autonomous Purification System',
     paper_id: 'IEEE_i-COSTE_2026_5374',
     conference: 'IEEE i-COSTE 2026 — 12th IEEE International Conference on Sustainable Technology and Engineering',
     conference_short: 'IEEE i-COSTE 2026',
     paper_type: 'Full Research Paper',
     status: 'Accepted',
-    submission_date: 'September 5, 2026',
+    academic_status: 'Accepted for Oral Presentation',
+    status_note: 'IEEE Xplore inclusion follows presentation',
+    kicker_line: 'Accepted Research Paper · Environmental IoT & Embedded AI',
+    department: 'Department of CSE, JKKNIU',
+    submission_date: 'Submission: September 5, 2026',
     conference_dates: 'November 1–3, 2026',
     venue: "Best Western Heritage, Cox's Bazar, Bangladesh",
     host: 'Bangladesh University of Business and Technology (BUBT)',
@@ -402,6 +587,29 @@ export const Research = () => {
     conference_url: 'https://i-coste.org/',
     tags: 'IoT, ESP32-S3, Air Quality, EPA AQI, Autonomous Purification, Green Computing',
     abstract: 'Proposed an IoT-based, low-cost intelligent air-quality monitoring and autonomous purification system powered by an ESP32-S3 microcontroller. The architecture monitors multiple atmospheric pollutants, applies standard EPA-based Air Quality Index (AQI) calculations, incorporates real-time sensor-health monitoring, and drives multi-stage autonomous purification with solar-first power management and remote telemetry.',
+  }
+
+  const iccitPaper = RESEARCH_ICCIT || {
+    id: 'iccit',
+    title: 'A Leakage-Aware Cross-Fitted Hybrid Ensemble of BanglaBERT and Lexical Models for Bengali Fake News Detection',
+    paper_id: 'ICCITconf2026-3312',
+    conference: '2026 IEEE 29th International Conference on Computer and Information Technology (ICCIT)',
+    conference_short: 'IEEE ICCIT 2026',
+    paper_type: 'Full Research Paper',
+    status: 'Accepted [Oral]',
+    academic_status: 'Accepted for Oral Presentation',
+    status_note: 'IEEE Xplore inclusion follows presentation',
+    kicker_line: 'Accepted Research Paper · Bengali NLP & Hybrid Ensemble Learning',
+    department: '6 Authors · Verified eCF Submission',
+    submission_date: 'Final Paper: Bangla_Fakenews_Final_Paper.pdf',
+    conference_dates: 'December 18–20, 2026',
+    venue: "Cox's Bazar, Bangladesh",
+    host: 'IEEE Bangladesh Section',
+    authors: 'Md. Bhuyan <mdsaurobbhuyan@gmail.com>; Dr. Uzzal Kumar Prodhan <uzzalcseju@gmail.com>; F.R.M Mohiul Haque Bhuiyan <mohiulhaquerabby1432@gmail.com>; Md Samiun Basir Shuvo <sbshuvo.cs@gmail.com>; Md. Al Mosabbir Hosen <saifmosabbir19196@gmail.com>; Nadim Ahmed Shuvo <nadimahmedshuvo24@gmail.com>',
+    highlight_author: 'Mohiul Haque',
+    conference_url: 'http://iccit.org.bd/2026/',
+    tags: 'Bengali Fake News, BanglaBERT, Headline–Body Incongruence, Cross-Fitted Stacking, Data Leakage, Uncertainty Estimation',
+    abstract: 'Examines evaluation inflation and prefix truncation on a secondary Bangladeshi mainstream news corpus, applying leakage-aware cleaning (deduplicating 11,839 articles down to 8,812) and a cross-fitted hybrid ensemble. Combines a BanglaBERT Multi-View Fusion (MVF) network—encoding up to 762 body tokens via head-and-tail chunking, modeling headline–body incongruence (HBIM), and fusing 26 Bengali credibility cues (BCGF) with Monte Carlo dropout uncertainty—with four lexical linear models. Achieves 88.77% accuracy, 0.883 macro-F1, 0.767 MCC, and 0.959 ROC-AUC on a held-out test set of 1,763 articles (McNemar p ≤ 0.0014).',
   }
 
   const s = SURVEY || {
@@ -417,13 +625,13 @@ export const Research = () => {
     abstract: 'A systematic review and comparative analysis investigating label-free, source-free test-time adaptation (TTA/SFDA) techniques for Network Intrusion Detection Systems (NIDS). Explores how intrusion detection models can autonomously adapt to domain shifts and non-stationary traffic distributions without accessing proprietary source data or target labels at deployment.',
   }
 
-  const rTags = r.tags ? r.tags.split(',').map((t) => t.trim()) : []
   const sTags = s.tags ? s.tags.split(',').map((t) => t.trim()) : []
   const surveyPapers = SURVEY_PAPERS || []
 
   const TABS = [
-    { id: 'all', label: 'All Research (2)' },
-    { id: 'ieee', label: 'IEEE i-COSTE 2026 (Accepted)' },
+    { id: 'all', label: 'All Research (3)' },
+    { id: 'iccit', label: 'IEEE ICCIT 2026 (Accepted)' },
+    { id: 'icoste', label: 'IEEE i-COSTE 2026 (Accepted)' },
     { id: 'elicit', label: 'Elicit Survey (NIDS TTA)' },
   ]
 
@@ -433,7 +641,7 @@ export const Research = () => {
       num="03"
       kicker="Research & Publications"
       title="Academic Publications & Applied Research."
-      intro="Peer-reviewed publications, systematic literature reviews, and benchmark surveys across IoT systems and cybersecurity."
+      intro="Peer-reviewed publications, systematic literature reviews, and benchmark surveys across NLP, IoT systems, and cybersecurity."
     >
       {/* Category selector tabs */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -461,132 +669,12 @@ export const Research = () => {
 
       <div className="space-y-10">
         {/* CARD 1: IEEE i-COSTE 2026 ACCEPTED PAPER */}
-        {(tab === 'all' || tab === 'ieee') && (
-          <Reveal>
-            <article className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 md:p-10">
-              <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#00629B]/15 blur-3xl" aria-hidden />
-              <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+        {(tab === 'all' || tab === 'icoste') && <IeeePaperCard paper={icostePaper} />}
 
-              <div className="relative">
-                {/* Top metadata row */}
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl border border-stone-200 bg-stone-50 shadow-sm">
-                      <IeeeEmblem className="h-10 w-10" />
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="label font-bold text-[#00629B] dark:text-sky-400">{r.conference_short || 'IEEE i-COSTE 2026'}</span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-600">
-                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                          {r.status || 'Accepted'}
-                        </span>
-                        <span className="chip !py-0.5 !text-xs font-mono text-stone-600">
-                          {r.paper_type || 'Full Research Paper'}
-                        </span>
-                      </div>
-                      <p className="mt-1 font-mono text-xs text-stone-400">
-                        Paper ID: <span className="font-semibold text-stone-700">{r.paper_id}</span>
-                      </p>
-                    </div>
-                  </div>
+        {/* CARD 2: IEEE ICCIT 2026 ACCEPTED PAPER */}
+        {(tab === 'all' || tab === 'iccit') && <IeeePaperCard paper={iccitPaper} delay={0.04} />}
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <a
-                      href={r.conference_url || 'https://i-coste.org/'}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn !py-2.5 bg-ink text-paper hover:bg-teal-800"
-                    >
-                      <BookOpen size={16} /> Official Conference Site <ArrowUpRight size={14} />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Paper Title */}
-                <div className="mt-6">
-                  <p className="label">Accepted Research Paper · Environmental IoT &amp; Embedded AI</p>
-                  <h3 className="font-serif text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl md:text-4xl">
-                    {r.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-stone-600">
-                    {r.conference}
-                  </p>
-                </div>
-
-                {/* Authors Box */}
-                <div className="mt-6 rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <Users size={16} className="text-[#00629B] dark:text-sky-400" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">Authors &amp; Contributors</span>
-                    </div>
-                    <span className="text-xs text-stone-400">Department of CSE, JKKNIU</span>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-2.5">
-                    <span className="chip text-stone-700">1. {r.author_1}</span>
-                    <span className="chip !border-[#00629B]/40 !bg-[#00629B]/10 font-semibold text-[#00629B] dark:!border-sky-400/40 dark:!bg-sky-400/10 dark:text-sky-300">
-                      ★ 2. {r.author_2 || 'F.R.M Mohiul Haque Bhuiyan (Self)'}
-                    </span>
-                    <span className="chip text-stone-700">3. {r.author_3}</span>
-                  </div>
-                </div>
-
-                {/* Abstract / Summary */}
-                <div className="mt-6">
-                  <p className="label">Research Abstract &amp; Technical Overview</p>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
-                    {r.abstract}
-                  </p>
-                </div>
-
-                {/* Tags */}
-                {rTags.length > 0 && (
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {rTags.map((t) => (
-                      <span key={t} className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
-                        #{t}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Conference Logistics Bar */}
-                <div className="mt-8 grid grid-cols-1 gap-4 border-t border-stone-200/80 pt-6 sm:grid-cols-3">
-                  <div className="flex items-start gap-3">
-                    <Calendar size={18} className="mt-0.5 shrink-0 text-accent" />
-                    <div>
-                      <p className="label">Conference Dates</p>
-                      <p className="mt-1 text-sm font-semibold text-ink">{r.conference_dates || 'November 1–3, 2026'}</p>
-                      <p className="text-xs text-stone-400">Submission: {r.submission_date}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <MapPin size={18} className="mt-0.5 shrink-0 text-rose-500" />
-                    <div>
-                      <p className="label">Venue &amp; Host</p>
-                      <p className="mt-1 text-sm font-semibold text-ink">{r.venue || "Cox's Bazar, Bangladesh"}</p>
-                      <p className="text-xs text-stone-400">Host: {r.host || 'BUBT'}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Award size={18} className="mt-0.5 shrink-0 text-amber-500" />
-                    <div>
-                      <p className="label">Academic Status</p>
-                      <p className="mt-1 text-sm font-semibold text-emerald-600">Accepted for Oral Presentation</p>
-                      <p className="text-xs text-stone-400">IEEE Xplore inclusion follows presentation</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </Reveal>
-        )}
-
-        {/* CARD 2: ELICIT SYSTEMATIC LITERATURE REVIEW & BENCHMARKING */}
+        {/* CARD 3: ELICIT SYSTEMATIC LITERATURE REVIEW & BENCHMARKING */}
         {(tab === 'all' || tab === 'elicit') && (
           <Reveal delay={0.08}>
             <article className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 md:p-10">

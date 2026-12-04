@@ -153,13 +153,18 @@ Linux (Ubuntu), Windows
 
 ## Research
 <!-- Accepted Full Research Paper for IEEE i-COSTE 2026 -->
+- id: icoste
 - title: IoT-Based Low-Cost Intelligent Air-Quality Monitoring and Self-Calibrated Autonomous Purification System
 - paper_id: IEEE_i-COSTE_2026_5374
 - conference: IEEE i-COSTE 2026 — 12th IEEE International Conference on Sustainable Technology and Engineering
 - conference_short: IEEE i-COSTE 2026
 - paper_type: Full Research Paper
 - status: Accepted
-- submission_date: September 5, 2026
+- academic_status: Accepted for Oral Presentation
+- status_note: IEEE Xplore inclusion follows presentation
+- kicker_line: Accepted Research Paper · Environmental IoT & Embedded AI
+- department: Department of CSE, JKKNIU
+- submission_date: Submission: September 5, 2026
 - conference_dates: November 1–3, 2026
 - venue: Best Western Heritage, Cox's Bazar, Bangladesh
 - host: Bangladesh University of Business and Technology (BUBT)
@@ -170,6 +175,29 @@ Linux (Ubuntu), Windows
 - bubt_url: https://icoste.bubt.edu.bd/
 - tags: IoT, ESP32-S3, Air Quality, EPA AQI, Autonomous Purification, Green Computing
 - abstract: Proposed an IoT-based, low-cost intelligent air-quality monitoring and autonomous purification system powered by an ESP32-S3 microcontroller. The architecture monitors multiple atmospheric pollutants, applies standard EPA-based Air Quality Index (AQI) calculations, incorporates real-time sensor-health monitoring, and drives multi-stage autonomous purification with solar-first power management and remote telemetry.
+
+## Research ICCIT
+<!-- Accepted Oral Research Paper for IEEE ICCIT 2026 -->
+- id: iccit
+- title: A Leakage-Aware Cross-Fitted Hybrid Ensemble of BanglaBERT and Lexical Models for Bengali Fake News Detection
+- paper_id: ICCITconf2026-3312
+- conference: 2026 IEEE 29th International Conference on Computer and Information Technology (ICCIT)
+- conference_short: IEEE ICCIT 2026
+- paper_type: Full Research Paper
+- status: Accepted [Oral]
+- academic_status: Accepted for Oral Presentation
+- status_note: IEEE Xplore inclusion follows presentation
+- kicker_line: Accepted Research Paper · Bengali NLP & Hybrid Ensemble Learning
+- department: 6 Authors · Verified eCF Submission
+- submission_date: Final Paper: Bangla_Fakenews_Final_Paper.pdf
+- conference_dates: December 18–20, 2026
+- venue: Cox's Bazar, Bangladesh
+- host: IEEE Bangladesh Section
+- authors: Md. Bhuyan <mdsaurobbhuyan@gmail.com>; Dr. Uzzal Kumar Prodhan <uzzalcseju@gmail.com>; F.R.M Mohiul Haque Bhuiyan <mohiulhaquerabby1432@gmail.com>; Md Samiun Basir Shuvo <sbshuvo.cs@gmail.com>; Md. Al Mosabbir Hosen <saifmosabbir19196@gmail.com>; Nadim Ahmed Shuvo <nadimahmedshuvo24@gmail.com>
+- highlight_author: Mohiul Haque
+- conference_url: http://iccit.org.bd/2026/
+- tags: Bengali Fake News, BanglaBERT, Headline–Body Incongruence, Cross-Fitted Stacking, Data Leakage, Uncertainty Estimation
+- abstract: Examines evaluation inflation and prefix truncation on a secondary Bangladeshi mainstream news corpus, applying leakage-aware cleaning (deduplicating 11,839 articles down to 8,812) and a cross-fitted hybrid ensemble. Combines a BanglaBERT Multi-View Fusion (MVF) network—encoding up to 762 body tokens via head-and-tail chunking, modeling headline–body incongruence (HBIM), and fusing 26 Bengali credibility cues (BCGF) with Monte Carlo dropout uncertainty—with four lexical linear models. Achieves 88.77% accuracy, 0.883 macro-F1, 0.767 MCC, and 0.959 ROC-AUC on a held-out test set of 1,763 articles (McNemar p ≤ 0.0014).
 
 ## Survey
 <!-- Systematic Literature Review & Benchmarking Survey on Elicit -->
