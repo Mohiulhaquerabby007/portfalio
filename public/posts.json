@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-10T19:44:19.321Z",
+  "generatedAt": "2026-12-04T20:05:07.964Z",
   "sources": {
     "local": {
       "ok": true,
-      "count": 4
+      "count": 5
     },
     "medium": {
       "handle": "@mohiulhaquerabby",
@@ -12,6 +12,26 @@
     }
   },
   "posts": [
+    {
+      "id": "github-research-banglabert-bengali-fake-news-detection-iccit-2026",
+      "source": "github",
+      "slug": "research-banglabert-bengali-fake-news-detection-iccit-2026",
+      "title": "Leakage-Aware Hybrid Ensembles for Bengali Fake News Detection (IEEE ICCIT 2026)",
+      "url": "https://github.com/Mohiulhaquerabby007/portfalio/blob/main/posts/research/banglabert-bengali-fake-news-detection-iccit-2026.md",
+      "date": "2026-12-01T00:00:00.000Z",
+      "summary": "Technical breakdown of our IEEE ICCIT 2026 oral paper: deduplicating near-duplicate Bengali news leakage and cross-fitting a 762-token BanglaBERT Multi-View Fusion network with lexical linear models…",
+      "tags": [
+        "research",
+        "nlp",
+        "banglabert",
+        "fake-news",
+        "ensemble-learning",
+        "iccit-2026"
+      ],
+      "event": "IEEE ICCIT 2026",
+      "thumbnail": null,
+      "readingTime": 4
+    },
     {
       "id": "github-research-label-free-test-time-adaptation-for-intrusion-detection",
       "source": "github",

@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { animate, motion, useInView } from 'framer-motion'
 import {
-  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, Check, CheckCircle2, ClipboardCheck, Clock, Copy, Cpu, Database, ExternalLink, FileText, Flame, Landmark, Layers, GraduationCap, Github, Linkedin, Mail, MapPin,
+  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, Check, CheckCircle2, ClipboardCheck, Clock, Copy, Cpu, Database, Download, ExternalLink, FileText, Flame, Landmark, Layers, GraduationCap, Github, Linkedin, Mail, MapPin,
   Send, Smartphone, Shield, Sparkles, Trophy, Users, Wrench, Code2, Monitor, Terminal, Phone,
 } from 'lucide-react'
 import {
@@ -100,7 +100,8 @@ export function Hero() {
             <p className="mt-2 text-stone-600">@{PROFILE.handle} — {HERO.tagline}</p>
           </div>
           <div className="flex flex-wrap items-center gap-3 md:justify-end">
-            <a href="#achievements" className="btn bg-ink text-paper hover:bg-teal-800">See achievements <ArrowUpRight size={16} /></a>
+            <a href="#research" className="btn bg-ink text-paper hover:bg-teal-800">Research &amp; work <ArrowUpRight size={16} /></a>
+            <a href={`${import.meta.env.BASE_URL}Mohiul_Haque_Rabby_CV.pdf`} download="Mohiul_Haque_Rabby_CV.pdf" className="btn border border-stone-300 bg-surface hover:border-ink"><Download size={16} /> Download CV</a>
             <a href="#contact" className="btn border border-stone-300 bg-surface hover:border-ink">Get in touch</a>
             {[
               [Github, PROFILE.github, 'GitHub'],
@@ -464,6 +465,14 @@ const IeeePaperCard = ({ paper, delay = 0 }) => {
                 {copied ? <Check size={15} className="text-emerald-500" /> : <Copy size={15} />}
                 {copied ? 'BibTeX Copied' : 'Cite BibTeX'}
               </button>
+              {paper.blog_slug && (
+                <Link
+                  to={`/blog/${paper.blog_slug}`}
+                  className="btn !py-2.5 border border-stone-300 bg-surface text-stone-700 hover:border-ink"
+                >
+                  <FileText size={15} /> Read Summary
+                </Link>
+              )}
               <a
                 href={paper.conference_url}
                 target="_blank"
@@ -1302,6 +1311,7 @@ export function Contact() {
               ].map(([Icon, href, label]) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" className="btn border border-white/20 !py-2.5 hover:bg-white hover:!text-[#0c0a09]"><Icon size={16} /> {label}</a>
               ))}
+              <a href={`${import.meta.env.BASE_URL}Mohiul_Haque_Rabby_CV.pdf`} download="Mohiul_Haque_Rabby_CV.pdf" className="btn border border-teal-300/40 bg-teal-400/15 text-teal-100 !py-2.5 hover:bg-white hover:!text-[#0c0a09]"><Download size={16} /> Download CV</a>
             </div>
           </div>
           <form onSubmit={submit} className="space-y-4 rounded-3xl bg-surface p-6 text-ink">

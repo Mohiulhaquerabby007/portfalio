@@ -196,6 +196,7 @@ TryHackMe, HackTheBox, Web Security, Network Basics, Linux (Ubuntu), Windows
 - authors: Md. Bhuyan <mdsaurobbhuyan@gmail.com>; Dr. Uzzal Kumar Prodhan <uzzalcseju@gmail.com>; F.R.M Mohiul Haque Bhuiyan <mohiulhaquerabby1432@gmail.com>; Md Samiun Basir Shuvo <sbshuvo.cs@gmail.com>; Md. Al Mosabbir Hosen <saifmosabbir19196@gmail.com>; Nadim Ahmed Shuvo <nadimahmedshuvo24@gmail.com>
 - highlight_author: Mohiul Haque
 - conference_url: http://iccit.org.bd/2026/
+- blog_slug: research-banglabert-bengali-fake-news-detection-iccit-2026
 - tags: Bengali Fake News, BanglaBERT, Headline–Body Incongruence, Cross-Fitted Stacking, Data Leakage, Uncertainty Estimation
 - abstract: Examines evaluation inflation and prefix truncation on a secondary Bangladeshi mainstream news corpus, applying leakage-aware cleaning (deduplicating 11,839 articles down to 8,812) and a cross-fitted hybrid ensemble. Combines a BanglaBERT Multi-View Fusion (MVF) network—encoding up to 762 body tokens via head-and-tail chunking, modeling headline–body incongruence (HBIM), and fusing 26 Bengali credibility cues (BCGF) with Monte Carlo dropout uncertainty—with four lexical linear models. Achieves 88.77% accuracy, 0.883 macro-F1, 0.767 MCC, and 0.959 ROC-AUC on a held-out test set of 1,763 articles (McNemar p ≤ 0.0014).
 
