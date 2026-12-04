@@ -238,7 +238,7 @@ TryHackMe, HackTheBox, Web Security, Network Basics, Linux (Ubuntu), Windows
 - status: Qualified for Onsite Regional Round
 - standings_url: https://icpc.bubt.edu.bd/standing.php
 - member_1: Mohiul Haque Rabby (Self)
-- member_2: Teammate 1 [Needs verification]
-- member_3: Teammate 2 [Needs verification]
-- coach: Faculty Coach [Needs verification]
+- member_2: Maruf Hussain
+- member_3: Sadman Ishtiyak
+- coach: Ujjal Kumar Prodhan
 
