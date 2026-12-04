@@ -673,7 +673,7 @@ export const Research = () => {
     { id: 'all', label: 'All Research (3)' },
     { id: 'iccit', label: 'IEEE ICCIT 2026 (Accepted)' },
     { id: 'icoste', label: 'IEEE i-COSTE 2026 (Accepted)' },
-    { id: 'elicit', label: 'Elicit Survey (NIDS TTA)' },
+    { id: 'elicit', label: 'NIDS TTA Paper (Working On)' },
   ]
 
   return (
@@ -732,8 +732,12 @@ export const Research = () => {
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="label font-bold !text-indigo-600 dark:!text-indigo-400">Elicit Systematic Review</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
+                          {s.status && !/systematic/i.test(s.status) ? s.status : 'Working On · Ongoing Research'}
+                        </span>
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-                          <Sparkles size={12} className="animate-pulse" />
+                          <Sparkles size={12} />
                           Curated by Mohiul Haque Rabby
                         </span>
                         <span className="chip !py-0.5 !text-xs font-mono text-stone-600">
@@ -766,7 +770,7 @@ export const Research = () => {
 
                 {/* Survey Title */}
                 <div className="mt-6">
-                  <p className="label">Systematic Literature Review · AI/ML in Cybersecurity &amp; NIDS</p>
+                  <p className="label">Ongoing Research Paper · Systematic Literature Review · AI/ML in Cybersecurity &amp; NIDS</p>
                   <h3 className="font-serif text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl md:text-4xl">
                     {s.title}
                   </h3>
@@ -872,11 +876,11 @@ export const Research = () => {
                 {/* Verification Bar */}
                 <div className="mt-8 grid grid-cols-1 gap-4 border-t border-stone-200/80 pt-6 sm:grid-cols-3">
                   <div className="flex items-start gap-3">
-                    <Layers size={18} className="mt-0.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                    <Layers size={18} className="mt-0.5 shrink-0 text-amber-500" />
                     <div>
-                      <p className="label">Research Artifact</p>
-                      <p className="mt-1 text-sm font-semibold text-ink">Elicit Systematic Review</p>
-                      <p className="text-xs text-stone-400">Artifact ID: bb8bde41-b4ae</p>
+                      <p className="label">Research Status</p>
+                      <p className="mt-1 text-sm font-semibold text-amber-600 dark:text-amber-400">Currently Working On</p>
+                      <p className="text-xs text-stone-400">Elicit Artifact: bb8bde41-b4ae</p>
                     </div>
                   </div>
 
