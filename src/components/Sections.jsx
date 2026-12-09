@@ -379,81 +379,94 @@ function CtfCard({ ctf, delay = 0 }) {
   const [activeImg, setActiveImg] = useState(0)
   const currentImg = images[activeImg] || images[0]
 
+  const metrics = [
+    ...(ctf.prelim_standing ? [{ label: 'Prelim', value: ctf.prelim_standing.replace(/\s*Prelim$/i, ''), sub: '' }] : []),
+    ...(ctf.national_rank ? [{ label: 'National', value: ctf.national_rank.replace(/\s*Nat'l$/i, ''), sub: '' }] : []),
+    {
+      label: ctf.prelim_standing ? 'Final' : ctf.national_rank ? 'Global' : 'Standing',
+      value: ctf.rank,
+      sub: `/ ${ctf.total_teams}`,
+      icon: Trophy,
+    },
+    {
+      label: 'Score',
+      value: ctf.points,
+      sub: ctf.solves ? `pts · ${ctf.solves} solves` : 'pts',
+      accent: true,
+    },
+  ]
+
   return (
     <Reveal delay={delay}>
-      <article className={`ctf-card relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 ${images.length ? 'has-scoreboard' : ''}`}>
+      <article className={`ctf-card relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8 ${images.length ? 'has-scoreboard' : ''}`}>
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
 
-        <header className="relative">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
-              <Flag size={13} />
+        <header className="relative min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 sm:px-3 sm:text-xs">
+              <Flag size={12} aria-hidden />
               CTF Competition
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-              <Zap size={12} />
-              {ctf.umbrella} · {ctf.round}
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 sm:text-xs">
+              <Zap size={12} className="shrink-0" aria-hidden />
+              <span>{ctf.umbrella} · {ctf.round}</span>
             </span>
-            <span className="chip !py-0.5 !text-xs font-mono text-stone-500">{ctf.date}</span>
+            <span className="chip !px-2.5 !py-0.5 !text-[11px] font-mono text-stone-500 sm:!text-xs">{ctf.date}</span>
           </div>
 
-          <h4 className="mt-4 font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          <h4 className="ctf-title mt-3 font-serif font-bold tracking-tight text-ink sm:mt-4">
             {ctf.event}
           </h4>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-              <Shield size={14} className="text-accent" />
-              {ctf.organizers}
+          <p className="mt-2 flex flex-col gap-1 text-xs text-stone-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1 sm:text-sm">
+            <span className="inline-flex items-start gap-1.5 font-medium text-ink sm:items-center">
+              <Shield size={14} className="mt-0.5 shrink-0 text-accent sm:mt-0" aria-hidden />
+              <span>{ctf.organizers}</span>
             </span>
-            <span className="text-stone-400">·</span>
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin size={14} className="text-rose-500" />
-              {ctf.venue}
+            <span className="hidden text-stone-400 sm:inline" aria-hidden>·</span>
+            <span className="inline-flex items-start gap-1.5 sm:items-center">
+              <MapPin size={14} className="mt-0.5 shrink-0 text-rose-500 sm:mt-0" aria-hidden />
+              <span>{ctf.venue}</span>
             </span>
           </p>
         </header>
 
-        <div className="relative space-y-5">
-          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4 sm:p-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
+        <div className="relative min-w-0 space-y-4 sm:space-y-5">
+          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-3.5 sm:p-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <div className="min-w-0">
                 <p className="label">Team</p>
-                <p className="mt-1 font-mono text-xl font-bold tracking-tight text-ink sm:text-2xl">{ctf.team}</p>
+                <p className="mt-1 break-words font-mono text-lg font-bold tracking-tight text-ink sm:text-2xl">{ctf.team}</p>
                 <p className="mt-0.5 text-xs text-stone-500">{ctf.university}</p>
               </div>
-              <div className="flex flex-wrap gap-2.5">
-                {ctf.prelim_standing && (
-                  <div className="rounded-xl border border-stone-200 bg-surface px-3 py-2 text-center">
-                    <p className="label">Prelim</p>
-                    <p className="mt-0.5 font-serif text-base font-bold text-ink">{ctf.prelim_standing.replace(/\s*Prelim$/i, '')}</p>
-                  </div>
-                )}
-                {ctf.national_rank && (
-                  <div className="rounded-xl border border-stone-200 bg-surface px-3 py-2 text-center">
-                    <p className="label">National</p>
-                    <p className="mt-0.5 font-serif text-xl font-extrabold text-ink">{ctf.national_rank.replace(/\s*Nat'l$/i, '')}</p>
-                  </div>
-                )}
-                <div className="rounded-xl border border-stone-200 bg-surface px-3.5 py-2 text-center">
-                  <p className="label flex items-center justify-center gap-1"><Trophy size={11} className="text-amber-500" /> {ctf.prelim_standing ? 'Final' : ctf.national_rank ? 'Global' : 'Standing'}</p>
-                  <p className="mt-0.5 font-serif text-xl font-extrabold text-ink">{ctf.rank} <span className="text-xs font-normal text-stone-500">/ {ctf.total_teams}</span></p>
-                </div>
-                <div className="rounded-xl border border-stone-200 bg-surface px-3.5 py-2 text-center">
-                  <p className="label">Score</p>
-                  <p className="mt-0.5 font-serif text-xl font-extrabold text-accent">{ctf.points} <span className="text-xs font-normal text-stone-500">{ctf.solves ? `pts · ${ctf.solves} solves` : 'pts'}</span></p>
-                </div>
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
+                {metrics.map((m, idx) => {
+                  const Icon = m.icon
+                  const spanLast = metrics.length === 3 && idx === 2 ? 'col-span-2 sm:col-span-1' : ''
+                  return (
+                    <div key={m.label} className={`rounded-xl border border-stone-200 bg-surface px-3 py-2 text-center sm:min-w-[6.75rem] ${spanLast}`}>
+                      <p className="label flex items-center justify-center gap-1">
+                        {Icon && <Icon size={11} className="text-amber-500" aria-hidden />}
+                        {m.label}
+                      </p>
+                      <p className={`mt-0.5 font-serif text-lg font-extrabold sm:text-xl ${m.accent ? 'text-accent' : 'text-ink'}`}>
+                        {m.value}
+                        {m.sub && <span className="ml-1 text-[11px] font-normal text-stone-500 sm:text-xs">{m.sub}</span>}
+                      </p>
+                    </div>
+                  )
+                })}
               </div>
             </div>
           </div>
 
-          <p className="text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+          <p className="ctf-summary text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
             {ctf.summary}
           </p>
 
-          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4">
+          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-3.5 sm:p-4">
             <div className="flex items-center gap-2">
-              <Users size={15} className="text-accent" />
+              <Users size={15} className="shrink-0 text-accent" aria-hidden />
               <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                 {scoreboardMembers.length > 0 ? 'Teammates & Scoreboard Roster' : 'Team Members'}
               </span>
@@ -468,14 +481,14 @@ function CtfCard({ ctf, delay = 0 }) {
                       href={m.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="chip inline-flex items-center gap-1.5 !py-1 !text-xs font-medium hover:border-accent hover:text-accent"
+                      className="ctf-touch-target chip inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs font-medium hover:border-accent hover:text-accent"
                     >
-                      <Linkedin size={12} className="text-sky-600 dark:text-sky-400" />
+                      <Linkedin size={12} className="shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
                       <span>{m.label}</span>
-                      <ArrowUpRight size={11} className="opacity-70" />
+                      <ArrowUpRight size={11} className="shrink-0 opacity-70" aria-hidden />
                     </a>
                   ) : (
-                    <span key={m.label} className="chip inline-flex items-center gap-1.5 !py-1 !text-xs font-medium text-stone-700">
+                    <span key={m.label} className="chip inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs font-medium text-stone-700">
                       <span>{m.label}</span>
                     </span>
                   )
@@ -496,45 +509,48 @@ function CtfCard({ ctf, delay = 0 }) {
         </div>
 
         {currentImg && (
-          <div className="ctf-media relative space-y-2.5">
+          <div className="ctf-media relative min-w-0 space-y-2.5">
             <img
               src={currentImg.src}
               alt={currentImg.alt}
               loading="lazy"
               decoding="async"
-              className="w-full rounded-2xl border border-stone-200/90 bg-stone-950 object-contain shadow-lg"
+              className="max-h-[24rem] w-full rounded-2xl border border-stone-200/90 bg-stone-950 object-contain shadow-lg sm:max-h-[28rem]"
             />
             {images.length > 1 && (
-              <div className="grid grid-cols-3 gap-2" role="group" aria-label={`${ctf.team} event photos`}>
-                {images.map((img, idx) => (
-                  <button
-                    key={img.src}
-                    type="button"
-                    onClick={() => setActiveImg(idx)}
-                    aria-pressed={activeImg === idx}
-                    aria-label={img.alt}
-                    className={`overflow-hidden rounded-xl border transition ${
-                      activeImg === idx
-                        ? 'border-accent ring-2 ring-accent/40'
-                        : 'border-stone-200/80 opacity-70 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={img.src}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
+              <>
+                <p className="text-[11px] leading-snug text-stone-500">{currentImg.alt}</p>
+                <div className="grid grid-cols-3 gap-2" role="group" aria-label={`${ctf.team} event photos`}>
+                  {images.map((img, idx) => (
+                    <button
+                      key={img.src}
+                      type="button"
+                      onClick={() => setActiveImg(idx)}
+                      aria-pressed={activeImg === idx}
+                      aria-label={img.alt}
+                      className={`min-h-[44px] overflow-hidden rounded-xl border transition ${
+                        activeImg === idx
+                          ? 'border-accent ring-2 ring-accent/40'
+                          : 'border-stone-200/80 opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={img.src}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </>
             )}
           </div>
         )}
 
         {hashtags.length > 0 && (
-          <footer className="relative flex flex-wrap gap-2 border-t border-stone-200/80 pt-4">
+          <footer className="relative flex min-w-0 flex-wrap gap-2 border-t border-stone-200/80 pt-4">
             {hashtags.map((tag) => (
               tag.url ? (
                 <a
@@ -542,14 +558,14 @@ function CtfCard({ ctf, delay = 0 }) {
                   href={tag.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 transition hover:bg-accent-soft/60 hover:text-accent-dark"
+                  className="ctf-touch-target rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-accent-soft/60 hover:text-accent-dark"
                 >
                   {tag.label}
                 </a>
               ) : (
                 <span
                   key={tag.label}
-                  className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700"
+                  className="rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-700"
                 >
                   {tag.label}
                 </span>

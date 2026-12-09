@@ -66,18 +66,37 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
 .medal { transition: transform .3s; }
 .medal:hover { transform: translateY(-6px) rotate(-2deg); }
 
-/* Adaptive CTF spotlight card: single column without media, two-column with media */
+/* Adaptive CTF spotlight card: single column without media, fluid two-column with media */
 .ctf-card {
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
-@container (min-width: 720px) {
+.ctf-card > * {
+  min-inline-size: 0;
+}
+.ctf-title {
+  font-size: clamp(1.35rem, 1.05rem + 1.5cqi, 1.95rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ctf-summary {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+@media (pointer: coarse) {
+  .ctf-touch-target {
+    min-block-size: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+@container (min-width: 800px) {
   .ctf-card:has(> .ctf-media) {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+    grid-template-columns: minmax(0, 1fr) clamp(17rem, 34cqi, 23rem);
     align-items: start;
-    column-gap: 2rem;
+    gap: 1.5rem 2rem;
   }
   .ctf-card:has(> .ctf-media) > :not(.ctf-media) {
     grid-column: 1;
@@ -86,17 +105,18 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
     grid-column: 2;
     grid-row: 1 / span 3;
     justify-self: stretch;
+    align-self: start;
   }
 }
 @supports not selector(:has(*)) {
-  @media (min-width: 768px) {
+  @media (min-width: 960px) {
     .ctf-card.has-scoreboard {
-      grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+      grid-template-columns: minmax(0, 1fr) 21rem;
       align-items: start;
-      column-gap: 2rem;
+      gap: 1.5rem 2rem;
     }
     .ctf-card.has-scoreboard > :not(.ctf-media) { grid-column: 1; }
-    .ctf-card.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; }
+    .ctf-card.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
   }
 }
 
