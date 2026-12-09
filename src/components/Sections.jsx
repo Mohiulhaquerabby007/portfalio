@@ -398,181 +398,183 @@ function CtfCard({ ctf, delay = 0 }) {
 
   return (
     <Reveal delay={delay}>
-      <article className={`ctf-card relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8 ${images.length ? 'has-scoreboard' : ''}`}>
+      <article className="spotlight-shell relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
 
-        <header className="relative min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 sm:px-3 sm:text-xs">
-              <Flag size={12} aria-hidden />
-              CTF Competition
-            </span>
-            <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 sm:text-xs">
-              <Zap size={12} className="shrink-0" aria-hidden />
-              <span>{ctf.umbrella} · {ctf.round}</span>
-            </span>
-            <span className="chip !px-2.5 !py-0.5 !text-[11px] font-mono text-stone-500 sm:!text-xs">{ctf.date}</span>
-          </div>
-
-          <h4 className="ctf-title mt-3 font-serif font-bold tracking-tight text-ink sm:mt-4">
-            {ctf.event}
-          </h4>
-          <p className="mt-2 flex flex-col gap-1 text-xs text-stone-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1 sm:text-sm">
-            <span className="inline-flex items-start gap-1.5 font-medium text-ink sm:items-center">
-              <Shield size={14} className="mt-0.5 shrink-0 text-accent sm:mt-0" aria-hidden />
-              <span>{ctf.organizers}</span>
-            </span>
-            <span className="hidden text-stone-400 sm:inline" aria-hidden>·</span>
-            <span className="inline-flex items-start gap-1.5 sm:items-center">
-              <MapPin size={14} className="mt-0.5 shrink-0 text-rose-500 sm:mt-0" aria-hidden />
-              <span>{ctf.venue}</span>
-            </span>
-          </p>
-        </header>
-
-        <div className="relative min-w-0 space-y-4 sm:space-y-5">
-          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-3.5 sm:p-5">
-            <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <p className="label">Team</p>
-                <p className="mt-1 break-words font-mono text-lg font-bold tracking-tight text-ink sm:text-2xl">{ctf.team}</p>
-                <p className="mt-0.5 text-xs text-stone-500">{ctf.university}</p>
-              </div>
-              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
-                {metrics.map((m, idx) => {
-                  const Icon = m.icon
-                  const spanLast = metrics.length === 3 && idx === 2 ? 'col-span-2 sm:col-span-1' : ''
-                  return (
-                    <div key={m.label} className={`rounded-xl border border-stone-200 bg-surface px-3 py-2 text-center sm:min-w-[6.75rem] ${spanLast}`}>
-                      <p className="label flex items-center justify-center gap-1">
-                        {Icon && <Icon size={11} className="text-amber-500" aria-hidden />}
-                        {m.label}
-                      </p>
-                      <p className={`mt-0.5 font-serif text-lg font-extrabold sm:text-xl ${m.accent ? 'text-accent' : 'text-ink'}`}>
-                        {m.value}
-                        {m.sub && <span className="ml-1 text-[11px] font-normal text-stone-500 sm:text-xs">{m.sub}</span>}
-                      </p>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-
-          <p className="ctf-summary text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
-            {ctf.summary}
-          </p>
-
-          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-3.5 sm:p-4">
-            <div className="flex items-center gap-2">
-              <Users size={15} className="shrink-0 text-accent" aria-hidden />
-              <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
-                {scoreboardMembers.length > 0 ? 'Teammates & Scoreboard Roster' : 'Team Members'}
+        <div className={`spotlight-grid relative ${images.length ? 'has-scoreboard' : ''}`}>
+          <header className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 sm:px-3 sm:text-xs">
+                <Flag size={12} aria-hidden />
+                CTF Competition
               </span>
+              <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 sm:text-xs">
+                <Zap size={12} className="shrink-0" aria-hidden />
+                <span>{ctf.umbrella} · {ctf.round}</span>
+              </span>
+              <span className="chip !px-2.5 !py-0.5 !text-[11px] font-mono text-stone-500 sm:!text-xs">{ctf.date}</span>
             </div>
 
-            {teammates.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {teammates.map((m) => (
-                  m.url ? (
-                    <a
-                      key={m.label}
-                      href={m.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ctf-touch-target chip inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs font-medium hover:border-accent hover:text-accent"
-                    >
-                      <Linkedin size={12} className="shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
-                      <span>{m.label}</span>
-                      <ArrowUpRight size={11} className="shrink-0 opacity-70" aria-hidden />
-                    </a>
-                  ) : (
-                    <span key={m.label} className="chip inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs font-medium text-stone-700">
-                      <span>{m.label}</span>
-                    </span>
-                  )
-                ))}
-              </div>
-            )}
+            <h4 className="ctf-title mt-3 font-serif font-bold tracking-tight text-ink sm:mt-4">
+              {ctf.event}
+            </h4>
+            <p className="mt-2 flex flex-col gap-1 text-xs text-stone-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-1 sm:text-sm">
+              <span className="inline-flex items-start gap-1.5 font-medium text-ink sm:items-center">
+                <Shield size={14} className="mt-0.5 shrink-0 text-accent sm:mt-0" aria-hidden />
+                <span>{ctf.organizers}</span>
+              </span>
+              <span className="hidden text-stone-400 sm:inline" aria-hidden>·</span>
+              <span className="inline-flex items-start gap-1.5 sm:items-center">
+                <MapPin size={14} className="mt-0.5 shrink-0 text-rose-500 sm:mt-0" aria-hidden />
+                <span>{ctf.venue}</span>
+              </span>
+            </p>
+          </header>
 
-            {scoreboardMembers.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2 border-t border-stone-200/70 pt-3">
-                {scoreboardMembers.map((entry) => (
-                  <span key={entry} className="rounded-lg border border-stone-200 bg-surface px-2.5 py-1 font-mono text-[11px] text-stone-600">
-                    {entry}
-                  </span>
-                ))}
+          <div className="min-w-0 space-y-4 sm:space-y-5">
+            <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-3.5 sm:p-5">
+              <div className={metrics.length > 2 ? 'space-y-3.5' : 'flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between'}>
+                <div className="min-w-0">
+                  <p className="label">Team</p>
+                  <p className="mt-1 break-words font-mono text-lg font-bold tracking-tight text-ink sm:text-2xl">{ctf.team}</p>
+                  <p className="mt-0.5 text-xs text-stone-500">{ctf.university}</p>
+                </div>
+                <div className={metrics.length > 2 ? 'grid grid-cols-2 gap-2.5 sm:grid-cols-3' : 'grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap'}>
+                  {metrics.map((m, idx) => {
+                    const Icon = m.icon
+                    const spanLast = metrics.length === 3 && idx === 2 ? 'col-span-2 sm:col-span-1' : ''
+                    return (
+                      <div key={m.label} className={`rounded-xl border border-stone-200 bg-surface px-3 py-2 text-center sm:min-w-[7rem] ${spanLast}`}>
+                        <p className="label flex items-center justify-center gap-1">
+                          {Icon && <Icon size={11} className="text-amber-500" aria-hidden />}
+                          {m.label}
+                        </p>
+                        <p className={`mt-0.5 whitespace-nowrap font-serif text-lg font-extrabold sm:text-xl ${m.accent ? 'text-accent' : 'text-ink'}`}>
+                          {m.value}
+                          {m.sub && <span className="ml-1 text-[11px] font-normal text-stone-500 sm:text-xs">{m.sub}</span>}
+                        </p>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
-            )}
-          </div>
-        </div>
+            </div>
 
-        {currentImg && (
-          <div className="ctf-media relative min-w-0 space-y-2.5">
-            <img
-              src={currentImg.src}
-              alt={currentImg.alt}
-              loading="lazy"
-              decoding="async"
-              className="max-h-[24rem] w-full rounded-2xl border border-stone-200/90 bg-stone-950 object-contain shadow-lg sm:max-h-[28rem]"
-            />
-            {images.length > 1 && (
-              <>
-                <p className="text-[11px] leading-snug text-stone-500">{currentImg.alt}</p>
-                <div className="grid grid-cols-3 gap-2" role="group" aria-label={`${ctf.team} event photos`}>
-                  {images.map((img, idx) => (
-                    <button
-                      key={img.src}
-                      type="button"
-                      onClick={() => setActiveImg(idx)}
-                      aria-pressed={activeImg === idx}
-                      aria-label={img.alt}
-                      className={`min-h-[44px] overflow-hidden rounded-xl border transition ${
-                        activeImg === idx
-                          ? 'border-accent ring-2 ring-accent/40'
-                          : 'border-stone-200/80 opacity-70 hover:opacity-100'
-                      }`}
-                    >
-                      <img
-                        src={img.src}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-[4/3] w-full object-cover"
-                      />
-                    </button>
+            <p className="ctf-summary text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+              {ctf.summary}
+            </p>
+
+            <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-3.5 sm:p-4">
+              <div className="flex items-center gap-2">
+                <Users size={15} className="shrink-0 text-accent" aria-hidden />
+                <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+                  {scoreboardMembers.length > 0 ? 'Teammates & Scoreboard Roster' : 'Team Members'}
+                </span>
+              </div>
+
+              {teammates.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {teammates.map((m) => (
+                    m.url ? (
+                      <a
+                        key={m.label}
+                        href={m.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ctf-touch-target chip inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs font-medium hover:border-accent hover:text-accent"
+                      >
+                        <Linkedin size={12} className="shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
+                        <span>{m.label}</span>
+                        <ArrowUpRight size={11} className="shrink-0 opacity-70" aria-hidden />
+                      </a>
+                    ) : (
+                      <span key={m.label} className="chip inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs font-medium text-stone-700">
+                        <span>{m.label}</span>
+                      </span>
+                    )
                   ))}
                 </div>
-              </>
-            )}
-          </div>
-        )}
+              )}
 
-        {hashtags.length > 0 && (
-          <footer className="relative flex min-w-0 flex-wrap gap-2 border-t border-stone-200/80 pt-4">
-            {hashtags.map((tag) => (
-              tag.url ? (
-                <a
-                  key={tag.label}
-                  href={tag.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="ctf-touch-target rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-accent-soft/60 hover:text-accent-dark"
-                >
-                  {tag.label}
-                </a>
-              ) : (
-                <span
-                  key={tag.label}
-                  className="rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-700"
-                >
-                  {tag.label}
-                </span>
-              )
-            ))}
-          </footer>
-        )}
+              {scoreboardMembers.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-stone-200/70 pt-3">
+                  {scoreboardMembers.map((entry) => (
+                    <span key={entry} className="rounded-lg border border-stone-200 bg-surface px-2.5 py-1 font-mono text-[11px] text-stone-600">
+                      {entry}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {currentImg && (
+            <div className="ctf-media min-w-0 space-y-2.5">
+              <img
+                src={currentImg.src}
+                alt={currentImg.alt}
+                loading="lazy"
+                decoding="async"
+                className="max-h-[24rem] w-full rounded-2xl border border-stone-200/90 bg-stone-950 object-contain shadow-lg sm:max-h-[28rem]"
+              />
+              {images.length > 1 && (
+                <>
+                  <p className="text-[11px] leading-snug text-stone-500">{currentImg.alt}</p>
+                  <div className="grid grid-cols-3 gap-2" role="group" aria-label={`${ctf.team} event photos`}>
+                    {images.map((img, idx) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        onClick={() => setActiveImg(idx)}
+                        aria-pressed={activeImg === idx}
+                        aria-label={img.alt}
+                        className={`min-h-[44px] overflow-hidden rounded-xl border transition ${
+                          activeImg === idx
+                            ? 'border-accent ring-2 ring-accent/40'
+                            : 'border-stone-200/80 opacity-70 hover:opacity-100'
+                        }`}
+                      >
+                        <img
+                          src={img.src}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[4/3] w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {hashtags.length > 0 && (
+            <footer className="flex min-w-0 flex-wrap gap-2 border-t border-stone-200/80 pt-4">
+              {hashtags.map((tag) => (
+                tag.url ? (
+                  <a
+                    key={tag.label}
+                    href={tag.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ctf-touch-target rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-accent-soft/60 hover:text-accent-dark"
+                  >
+                    {tag.label}
+                  </a>
+                ) : (
+                  <span
+                    key={tag.label}
+                    className="rounded-full bg-stone-100 px-3 py-1.5 text-xs font-medium text-stone-700"
+                  >
+                    {tag.label}
+                  </span>
+                )
+              ))}
+            </footer>
+          )}
+        </div>
       </article>
     </Reveal>
   )
@@ -1451,112 +1453,114 @@ function ExecutiveCommitteeSpotlight({ ec }) {
 
   return (
     <Reveal className="mt-12">
-      <article className={`spotlight-card relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8 ${imgSrc ? 'has-scoreboard' : ''}`}>
+      <article className="spotlight-shell relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden />
 
-        <header className="relative min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 sm:px-3 sm:text-xs">
-              <Users size={12} aria-hidden />
-              {ec.badge || 'Leadership Committee'}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 sm:text-xs">
-              <Sparkles size={12} aria-hidden />
-              {ec.subtitle}
-            </span>
-            {ec.period && (
-              <span className="chip !px-2.5 !py-0.5 !text-[11px] font-mono text-stone-500 sm:!text-xs">{ec.period}</span>
+        <div className={`spotlight-grid relative ${imgSrc ? 'has-scoreboard' : ''}`}>
+          <header className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 sm:px-3 sm:text-xs">
+                <Users size={12} aria-hidden />
+                {ec.badge || 'Leadership Committee'}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 sm:text-xs">
+                <Sparkles size={12} aria-hidden />
+                {ec.subtitle}
+              </span>
+              {ec.period && (
+                <span className="chip !px-2.5 !py-0.5 !text-[11px] font-mono text-stone-500 sm:!text-xs">{ec.period}</span>
+              )}
+            </div>
+
+            <h4 className="ctf-title mt-3 font-serif font-bold tracking-tight text-ink sm:mt-4">
+              {ec.title}
+            </h4>
+            <p className="mt-1.5 flex flex-col gap-1 text-xs text-stone-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:text-sm">
+              <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+                <Building2 size={14} className="shrink-0 text-accent" aria-hidden />
+                <span>{ec.university}</span>
+              </span>
+              {ec.motto && (
+                <>
+                  <span className="hidden text-stone-400 sm:inline" aria-hidden>·</span>
+                  <span className="font-mono text-xs text-amber-700 dark:text-amber-300">{ec.motto}</span>
+                </>
+              )}
+            </p>
+          </header>
+
+          <div className="min-w-0 space-y-4 sm:space-y-5">
+            <p className="ctf-summary text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+              {ec.summary}
+            </p>
+
+            {members.length > 0 && (
+              <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-3.5 sm:p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-600">
+                    <Award size={14} className="text-accent" aria-hidden />
+                    {ec.subtitle || 'Executive Committee'} ({members.length} Members)
+                  </span>
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {members.map((m) => {
+                    const isSelf = /mohiul haque/i.test(m.label)
+                    const baseCls = isSelf
+                      ? 'chip !border-accent/40 !bg-accent-soft/40 font-semibold text-accent-dark'
+                      : 'chip text-stone-700'
+                    return m.url ? (
+                      <a
+                        key={m.label}
+                        href={m.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`ctf-touch-target ${baseCls} inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs hover:border-accent hover:text-accent`}
+                      >
+                        <span>{isSelf ? `★ ${m.label}` : m.label}</span>
+                        <ArrowUpRight size={11} className="shrink-0 opacity-70" aria-hidden />
+                      </a>
+                    ) : (
+                      <span
+                        key={m.label}
+                        className={`${baseCls} inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs`}
+                      >
+                        <span>{isSelf ? `★ ${m.label}` : m.label}</span>
+                      </span>
+                    )
+                  })}
+                </div>
+              </div>
             )}
           </div>
 
-          <h4 className="ctf-title mt-3 font-serif font-bold tracking-tight text-ink sm:mt-4">
-            {ec.title}
-          </h4>
-          <p className="mt-1.5 flex flex-col gap-1 text-xs text-stone-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:text-sm">
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-              <Building2 size={14} className="shrink-0 text-accent" aria-hidden />
-              <span>{ec.university}</span>
-            </span>
-            {ec.motto && (
-              <>
-                <span className="hidden text-stone-400 sm:inline" aria-hidden>·</span>
-                <span className="font-mono text-xs text-amber-700 dark:text-amber-300">{ec.motto}</span>
-              </>
-            )}
-          </p>
-        </header>
-
-        <div className="relative min-w-0 space-y-4 sm:space-y-5">
-          <p className="ctf-summary text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
-            {ec.summary}
-          </p>
-
-          {members.length > 0 && (
-            <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-3.5 sm:p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-600">
-                  <Award size={14} className="text-accent" aria-hidden />
-                  {ec.subtitle || 'Executive Committee'} ({members.length} Members)
-                </span>
-              </div>
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                {members.map((m) => {
-                  const isSelf = /mohiul haque/i.test(m.label)
-                  const baseCls = isSelf
-                    ? 'chip !border-accent/40 !bg-accent-soft/40 font-semibold text-accent-dark'
-                    : 'chip text-stone-700'
-                  return m.url ? (
-                    <a
-                      key={m.label}
-                      href={m.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`ctf-touch-target ${baseCls} inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs hover:border-accent hover:text-accent`}
-                    >
-                      <span>{isSelf ? `★ ${m.label}` : m.label}</span>
-                      <ArrowUpRight size={11} className="shrink-0 opacity-70" aria-hidden />
-                    </a>
-                  ) : (
-                    <span
-                      key={m.label}
-                      className={`${baseCls} inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs`}
-                    >
-                      <span>{isSelf ? `★ ${m.label}` : m.label}</span>
-                    </span>
-                  )
-                })}
-              </div>
+          {imgSrc && (
+            <div className="ctf-media min-w-0">
+              <img
+                src={imgSrc}
+                alt={`${ec.title} — ${ec.subtitle} banner showing executive members`}
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded-2xl border border-stone-200/90 bg-emerald-950 object-contain shadow-lg"
+              />
             </div>
           )}
+
+          {initiatives.length > 0 && (
+            <footer className="flex min-w-0 flex-wrap items-center gap-2 border-t border-stone-200/80 pt-4">
+              <span className="label mr-1">Initiatives:</span>
+              {initiatives.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700"
+                >
+                  {item}
+                </span>
+              ))}
+            </footer>
+          )}
         </div>
-
-        {imgSrc && (
-          <div className="ctf-media relative min-w-0">
-            <img
-              src={imgSrc}
-              alt={`${ec.title} — ${ec.subtitle} banner showing executive members`}
-              loading="lazy"
-              decoding="async"
-              className="w-full rounded-2xl border border-stone-200/90 bg-emerald-950 object-contain shadow-lg"
-            />
-          </div>
-        )}
-
-        {initiatives.length > 0 && (
-          <footer className="relative flex min-w-0 flex-wrap items-center gap-2 border-t border-stone-200/80 pt-4">
-            <span className="label mr-1">Initiatives:</span>
-            {initiatives.map((item) => (
-              <span
-                key={item}
-                className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700"
-              >
-                {item}
-              </span>
-            ))}
-          </footer>
-        )}
       </article>
     </Reveal>
   )

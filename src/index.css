@@ -66,20 +66,20 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
 .medal { transition: transform .3s; }
 .medal:hover { transform: translateY(-6px) rotate(-2deg); }
 
-/* Adaptive spotlight cards (CTF & Executive Committee): single column without media, fluid two-column with media */
-.ctf-card,
-.spotlight-card {
+/* Adaptive spotlight cards (CTF & Executive Committee): .spotlight-shell owns container-type so .spotlight-grid responds cleanly */
+.spotlight-shell {
   container-type: inline-size;
+}
+.spotlight-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
-.ctf-card > *,
-.spotlight-card > * {
+.spotlight-grid > * {
   min-inline-size: 0;
 }
 .ctf-title {
-  font-size: clamp(1.35rem, 1.05rem + 1.5cqi, 1.95rem);
+  font-size: clamp(1.35rem, 1.05rem + 1.4cqi, 1.95rem);
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -94,19 +94,16 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
     align-items: center;
   }
 }
-@container (min-width: 800px) {
-  .ctf-card:has(> .ctf-media),
-  .spotlight-card:has(> .ctf-media) {
-    grid-template-columns: minmax(0, 1fr) clamp(17rem, 34cqi, 24rem);
+@container (min-width: 760px) {
+  .spotlight-grid:has(> .ctf-media) {
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 36cqi, 24rem);
     align-items: start;
     gap: 1.5rem 2rem;
   }
-  .ctf-card:has(> .ctf-media) > :not(.ctf-media),
-  .spotlight-card:has(> .ctf-media) > :not(.ctf-media) {
+  .spotlight-grid:has(> .ctf-media) > :not(.ctf-media) {
     grid-column: 1;
   }
-  .ctf-card:has(> .ctf-media) > .ctf-media,
-  .spotlight-card:has(> .ctf-media) > .ctf-media {
+  .spotlight-grid:has(> .ctf-media) > .ctf-media {
     grid-column: 2;
     grid-row: 1 / span 3;
     justify-self: stretch;
@@ -114,17 +111,14 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
   }
 }
 @supports not selector(:has(*)) {
-  @media (min-width: 960px) {
-    .ctf-card.has-scoreboard,
-    .spotlight-card.has-scoreboard {
+  @media (min-width: 900px) {
+    .spotlight-grid.has-scoreboard {
       grid-template-columns: minmax(0, 1fr) 22rem;
       align-items: start;
       gap: 1.5rem 2rem;
     }
-    .ctf-card.has-scoreboard > :not(.ctf-media),
-    .spotlight-card.has-scoreboard > :not(.ctf-media) { grid-column: 1; }
-    .ctf-card.has-scoreboard > .ctf-media,
-    .spotlight-card.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+    .spotlight-grid.has-scoreboard > :not(.ctf-media) { grid-column: 1; }
+    .spotlight-grid.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
   }
 }
 
