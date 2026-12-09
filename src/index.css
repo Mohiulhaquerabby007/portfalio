@@ -66,6 +66,40 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
 .medal { transition: transform .3s; }
 .medal:hover { transform: translateY(-6px) rotate(-2deg); }
 
+/* Adaptive CTF spotlight card: single column without media, two-column with media */
+.ctf-card {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+@container (min-width: 720px) {
+  .ctf-card:has(> .ctf-media) {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+    align-items: start;
+    column-gap: 2rem;
+  }
+  .ctf-card:has(> .ctf-media) > :not(.ctf-media) {
+    grid-column: 1;
+  }
+  .ctf-card:has(> .ctf-media) > .ctf-media {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    justify-self: stretch;
+  }
+}
+@supports not selector(:has(*)) {
+  @media (min-width: 768px) {
+    .ctf-card.has-scoreboard {
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+      align-items: start;
+      column-gap: 2rem;
+    }
+    .ctf-card.has-scoreboard > :not(.ctf-media) { grid-column: 1; }
+    .ctf-card.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; }
+  }
+}
+
 /* Markdown rendering for /blog/:slug */
 .md { @apply text-[1.0625rem] leading-relaxed text-stone-700; }
 .md > * + * { @apply mt-5; }

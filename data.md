@@ -90,6 +90,8 @@ TryHackMe, HackTheBox, Web Security, Network Basics, Linux (Ubuntu), Windows
 ### National CTF
 | Event | Result | Date |
 |---|---|---|
+| CipherSprint — Circuit Clash 1.0 (Knight Squad × BUP) | 48th / 120+ · 1800 pts | Nov 2025 |
+| DIU Cybercon — National CTF Competition 2025 | Finalist · 20th / 35 (1277 pts) | Oct 2025 |
 | JKKNIU CSE Tech Fest Programming Challenge | Finalist | Oct 2024 |
 | JKKNIU Intra-University Programming Contest | Contestant | May 2024 |
 | Bangladesh Inter-University Coding Sprint | Participant | Jul 2024 |
@@ -99,6 +101,7 @@ TryHackMe, HackTheBox, Web Security, Network Basics, Linux (Ubuntu), Windows
 ### International CTF
 | Event | Result | Date |
 |---|---|---|
+| BCS ICT FEST CTF 2026 (7hre47 4c70r5) | Top 100 · 40th Int'l / 34th Nat'l | Sep 2026 |
 | TryHackMe Cyber Security Challenges | Active Solver | 2024–2025 |
 | HackTheBox Labs & Machine Challenges | Active Solver | 2024–2025 |
 | HackerEarth Global Coding Arena | Competitor | Sep 2024 |
@@ -241,4 +244,60 @@ TryHackMe, HackTheBox, Web Security, Network Basics, Linux (Ubuntu), Windows
 - member_2: Maruf Hussain
 - member_3: Sadman Ishtiyak
 - coach: Ujjal Kumar Prodhan
+
+## CTF
+### BCS ICT FEST CTF 2026
+- event: BCS ICT FEST CTF 2026
+- umbrella: International & National CTF
+- organizers: Bangladesh Computer Society (BCS)
+- venue: International · JKKNIU Cyber Security Club
+- round: 40th Internationally · 34th Nationally
+- date: Sep 2026
+- team: 7hre47 4c70r5
+- university: JKKNIU Cyber Security Club · Jatiya Kabi Kazi Nazrul Islam University
+- rank: 40th
+- total_teams: Int'l (Top 100)
+- national_rank: 34th Nat'l
+- points: 5742
+- solves: 34
+- images: bcs-ctf-2026-7hre47-4c70r5.jpg | BCS ICT FEST CTF 2026 scoreboard for team 7hre47 4c70r5 showing 5742 points, 34 solves, and 5 team members
+- summary: Representing JKKNIU Cyber Security Club as team "7hre47 4c70r5" in the BCS ICT FEST CTF 2026 (organized by Bangladesh Computer Society), our 5-member squad solved 34 challenges for 5,742 points—securing 40th place internationally (among four JKKNIU teams in the global Top 100) and 34th place nationally.
+- teammates: Md. Jahid Hasan Khan (Captain); Md. Hussain Anjum Ratul <https://www.linkedin.com/in/hussain-anjum02/>; Sadman Ishtiak <https://www.linkedin.com/in/sadman-ishtiak/>; Nazmul Hasan <https://www.linkedin.com/in/nazmulhr81/>; Mohiul Haque Rabby <https://www.linkedin.com/in/mohiul-haque-rabby-564737285/>
+- hashtags: #BCSCTF2026; #JKKNIUCyberSecurityClub; #CyberSecurity; #CTF
+
+### DIU Cybercon — National CTF Competition 2025
+- event: National Capture The Flag (CTF) Competition 2025
+- umbrella: DIU Cybercon 2025
+- organizers: Cyber Security Club, Dept. of CSE, Daffodil International University
+- venue: Daffodil Smart City, Birulia, Dhaka
+- round: Onsite Finalist · First-Ever Onsite CTF
+- date: Oct 25, 2025
+- team: B1T4 17
+- university: Jatiya Kabi Kazi Nazrul Islam University (JKKNIU)
+- rank: 20th
+- total_teams: 35 Finalists
+- prelim_standing: 28th / 140+ Prelim
+- points: 1277
+- images: diu-cybercon-team.jpg | Team B1T4 17 in front of the DIU Cybercon National CTF Competition 2025 backdrop; diu-cybercon-onsite.jpg | Team B1T4 17 competing onsite at the DIU Cybercon 2025 finals; diu-cybercon-scoreboard.jpg | DIU Cybercon 2025 Final Scoreboard showing B1T4 17 in 20th place with 1277 points
+- summary: Our team "B1T4 17" participated in the National Capture The Flag (CTF) Competition 2025, organized by the Cyber Security Club, Department of CSE, Daffodil International University. Out of nearly 140+ teams in the preliminary round, we secured 28th position and advanced to our first-ever onsite final, ranking 20th among 35 finalist teams with 1,277 points — an unforgettable experience of teamwork and problem-solving under pressure.
+- teammates: Nusratul Islam Mim <https://www.linkedin.com/in/nusratul-islam-mim-75829a2a6/>; Mosabbir Saif; Mohiul Haque Rabby <https://www.linkedin.com/in/mohiul-haque-rabby-564737285/>
+- hashtags: #CyberSecurity <https://www.linkedin.com/search/results/all/?keywords=%23cybersecurity&origin=HASH_TAG_FROM_FEED>; #CTF2025 <https://www.linkedin.com/search/results/all/?keywords=%23ctf2025&origin=HASH_TAG_FROM_FEED>; #DIUCybercon <https://www.linkedin.com/search/results/all/?keywords=%23diucybercon&origin=HASH_TAG_FROM_FEED>; #EthicalHacking <https://www.linkedin.com/search/results/all/?keywords=%23ethicalhacking&origin=HASH_TAG_FROM_FEED>; #CTF <https://www.linkedin.com/search/results/all/?keywords=%23ctf&origin=HASH_TAG_FROM_FEED>; #CyberSecurityClubDIU <https://www.linkedin.com/search/results/all/?keywords=%23cybersecurityclubdiu&origin=HASH_TAG_FROM_FEED>
+
+### CipherSprint — Powered by Knight Squad
+- event: CipherSprint — Powered by Knight Squad
+- umbrella: Circuit Clash 1.0
+- organizers: Knight Squad × BUP Robotics Club
+- venue: Bangladesh University of Professionals (BUP)
+- round: Preliminary Round
+- date: Nov 2025
+- team: POUL7RY_MUR61
+- university: Jatiya Kabi Kazi Nazrul Islam University, Mymensingh
+- rank: 48th
+- total_teams: 120+ Teams
+- points: 1800
+- images: ciphersprint-poul7ry-mur61.jpg | CipherSprint scoreboard for team POUL7RY_MUR61 showing 48th place and 1800 points
+- summary: Our team POUL7RY_MUR61 took part in CipherSprint, the CTF segment of Circuit Clash 1.0 organized by Knight Squad in collaboration with the BUP Robotics Club at Bangladesh University of Professionals (BUP). Among 120+ teams, we secured 48th place with 1,800 points in the Preliminary Round — an intense learning journey filled with challenges, teamwork, and problem-solving under pressure.
+- teammates: Mohiul Haque Rabby <https://www.linkedin.com/in/mohiul-haque-rabby-564737285/>; Tanzine Sharia Morshed Poushie <https://www.linkedin.com/in/tanzine-sharia-morshed-poushie-6212902a6/>; Nusratul Islam Mim <https://www.linkedin.com/in/nusratul-islam-mim-75829a2a6/>
+- scoreboard_members: S!lph3r_7 (Captain) · 825; _M0h1 · 200; Chickpea · 675; w1n6s · 100
+- hashtags: #KnightSquad <https://www.linkedin.com/search/results/all/?keywords=%23knightsquad&origin=HASH_TAG_FROM_FEED>; #CipherSprint <https://www.linkedin.com/search/results/all/?keywords=%23ciphersprint&origin=HASH_TAG_FROM_FEED>; #CTF <https://www.linkedin.com/search/results/all/?keywords=%23ctf&origin=HASH_TAG_FROM_FEED>; #CyberSecurity <https://www.linkedin.com/search/results/all/?keywords=%23cybersecurity&origin=HASH_TAG_FROM_FEED>; #BUPRoboticsClub <https://www.linkedin.com/search/results/all/?keywords=%23buproboticsclub&origin=HASH_TAG_FROM_FEED>
 

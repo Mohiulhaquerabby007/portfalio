@@ -2,11 +2,11 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { animate, motion, useInView } from 'framer-motion'
 import {
-  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, Check, CheckCircle2, ClipboardCheck, Clock, Copy, Cpu, Database, Download, ExternalLink, FileText, Flame, Landmark, Layers, GraduationCap, Github, Linkedin, Mail, MapPin,
-  Send, Smartphone, Shield, Sparkles, Trophy, Users, Wrench, Code2, Monitor, Terminal, Phone,
+  Activity, ArrowUpRight, Award, BookOpen, Building2, Calendar, Check, CheckCircle2, ClipboardCheck, Clock, Copy, Cpu, Database, Download, ExternalLink, FileText, Flag, Flame, Landmark, Layers, GraduationCap, Github, Linkedin, Mail, MapPin,
+  Send, Smartphone, Shield, Sparkles, Trophy, Users, Wrench, Code2, Monitor, Terminal, Phone, Zap,
 } from 'lucide-react'
 import {
-  CERTIFICATIONS, CONTACT_EMAIL, CONTESTS, COURSES, EDUCATION, GROUP_COLOR, HERO, ICPC, MEDALS, ORGANIZATIONS, OVERVIEW, PROFILE, PROJECTS,
+  CERTIFICATIONS, CONTACT_EMAIL, CONTESTS, COURSES, CTFS, EDUCATION, GROUP_COLOR, HERO, ICPC, MEDALS, ORGANIZATIONS, OVERVIEW, PROFILE, PROJECTS,
   RESEARCH, RESEARCH_ICCIT, SKILLS, SKILL_GROUPS, STATS, SURVEY, SURVEY_PAPERS,
 } from '../data'
 
@@ -346,6 +346,239 @@ function Findings() {
   )
 }
 
+const parseLabeledLinks = (raw) =>
+  (raw || '')
+    .split(';')
+    .map((item) => {
+      const m = item.trim().match(/^(.+?)(?:\s*<([^>]+)>)?$/)
+      return m ? { label: m[1].trim(), url: m[2]?.trim() || '' } : null
+    })
+    .filter((item) => item && item.label)
+
+const parseCtfImages = (ctf) => {
+  if (ctf.images) {
+    return ctf.images
+      .split(';')
+      .map((entry) => {
+        const [file, caption] = entry.split('|').map((s) => s.trim())
+        return file ? { src: `${import.meta.env.BASE_URL}${file}`, alt: caption || `${ctf.event} — ${ctf.team}` } : null
+      })
+      .filter(Boolean)
+  }
+  if (ctf.scoreboard_image) {
+    return [{ src: `${import.meta.env.BASE_URL}${ctf.scoreboard_image}`, alt: `${ctf.event} scoreboard for ${ctf.team}` }]
+  }
+  return []
+}
+
+function CtfCard({ ctf, delay = 0 }) {
+  const teammates = parseLabeledLinks(ctf.teammates)
+  const hashtags = parseLabeledLinks(ctf.hashtags)
+  const scoreboardMembers = (ctf.scoreboard_members || '').split(';').map((s) => s.trim()).filter(Boolean)
+  const images = parseCtfImages(ctf)
+  const [activeImg, setActiveImg] = useState(0)
+  const currentImg = images[activeImg] || images[0]
+
+  return (
+    <Reveal delay={delay}>
+      <article className={`ctf-card relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-6 shadow-xl transition duration-300 hover:shadow-2xl sm:p-8 ${images.length ? 'has-scoreboard' : ''}`}>
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+
+        <header className="relative">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-600 dark:text-indigo-300">
+              <Flag size={13} />
+              CTF Competition
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+              <Zap size={12} />
+              {ctf.umbrella} · {ctf.round}
+            </span>
+            <span className="chip !py-0.5 !text-xs font-mono text-stone-500">{ctf.date}</span>
+          </div>
+
+          <h4 className="mt-4 font-serif text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            {ctf.event}
+          </h4>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-600">
+            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+              <Shield size={14} className="text-accent" />
+              {ctf.organizers}
+            </span>
+            <span className="text-stone-400">·</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={14} className="text-rose-500" />
+              {ctf.venue}
+            </span>
+          </p>
+        </header>
+
+        <div className="relative space-y-5">
+          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-4 sm:p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <p className="label">Team</p>
+                <p className="mt-1 font-mono text-xl font-bold tracking-tight text-ink sm:text-2xl">{ctf.team}</p>
+                <p className="mt-0.5 text-xs text-stone-500">{ctf.university}</p>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                {ctf.prelim_standing && (
+                  <div className="rounded-xl border border-stone-200 bg-surface px-3 py-2 text-center">
+                    <p className="label">Prelim</p>
+                    <p className="mt-0.5 font-serif text-base font-bold text-ink">{ctf.prelim_standing.replace(/\s*Prelim$/i, '')}</p>
+                  </div>
+                )}
+                {ctf.national_rank && (
+                  <div className="rounded-xl border border-stone-200 bg-surface px-3 py-2 text-center">
+                    <p className="label">National</p>
+                    <p className="mt-0.5 font-serif text-xl font-extrabold text-ink">{ctf.national_rank.replace(/\s*Nat'l$/i, '')}</p>
+                  </div>
+                )}
+                <div className="rounded-xl border border-stone-200 bg-surface px-3.5 py-2 text-center">
+                  <p className="label flex items-center justify-center gap-1"><Trophy size={11} className="text-amber-500" /> {ctf.prelim_standing ? 'Final' : ctf.national_rank ? 'Global' : 'Standing'}</p>
+                  <p className="mt-0.5 font-serif text-xl font-extrabold text-ink">{ctf.rank} <span className="text-xs font-normal text-stone-500">/ {ctf.total_teams}</span></p>
+                </div>
+                <div className="rounded-xl border border-stone-200 bg-surface px-3.5 py-2 text-center">
+                  <p className="label">Score</p>
+                  <p className="mt-0.5 font-serif text-xl font-extrabold text-accent">{ctf.points} <span className="text-xs font-normal text-stone-500">{ctf.solves ? `pts · ${ctf.solves} solves` : 'pts'}</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+            {ctf.summary}
+          </p>
+
+          <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-4">
+            <div className="flex items-center gap-2">
+              <Users size={15} className="text-accent" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+                {scoreboardMembers.length > 0 ? 'Teammates & Scoreboard Roster' : 'Team Members'}
+              </span>
+            </div>
+
+            {teammates.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {teammates.map((m) => (
+                  m.url ? (
+                    <a
+                      key={m.label}
+                      href={m.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="chip inline-flex items-center gap-1.5 !py-1 !text-xs font-medium hover:border-accent hover:text-accent"
+                    >
+                      <Linkedin size={12} className="text-sky-600 dark:text-sky-400" />
+                      <span>{m.label}</span>
+                      <ArrowUpRight size={11} className="opacity-70" />
+                    </a>
+                  ) : (
+                    <span key={m.label} className="chip inline-flex items-center gap-1.5 !py-1 !text-xs font-medium text-stone-700">
+                      <span>{m.label}</span>
+                    </span>
+                  )
+                ))}
+              </div>
+            )}
+
+            {scoreboardMembers.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2 border-t border-stone-200/70 pt-3">
+                {scoreboardMembers.map((entry) => (
+                  <span key={entry} className="rounded-lg border border-stone-200 bg-surface px-2.5 py-1 font-mono text-[11px] text-stone-600">
+                    {entry}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {currentImg && (
+          <div className="ctf-media relative space-y-2.5">
+            <img
+              src={currentImg.src}
+              alt={currentImg.alt}
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-2xl border border-stone-200/90 bg-stone-950 object-contain shadow-lg"
+            />
+            {images.length > 1 && (
+              <div className="grid grid-cols-3 gap-2" role="group" aria-label={`${ctf.team} event photos`}>
+                {images.map((img, idx) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    onClick={() => setActiveImg(idx)}
+                    aria-pressed={activeImg === idx}
+                    aria-label={img.alt}
+                    className={`overflow-hidden rounded-xl border transition ${
+                      activeImg === idx
+                        ? 'border-accent ring-2 ring-accent/40'
+                        : 'border-stone-200/80 opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={img.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {hashtags.length > 0 && (
+          <footer className="relative flex flex-wrap gap-2 border-t border-stone-200/80 pt-4">
+            {hashtags.map((tag) => (
+              tag.url ? (
+                <a
+                  key={tag.label}
+                  href={tag.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700 transition hover:bg-accent-soft/60 hover:text-accent-dark"
+                >
+                  {tag.label}
+                </a>
+              ) : (
+                <span
+                  key={tag.label}
+                  className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700"
+                >
+                  {tag.label}
+                </span>
+              )
+            ))}
+          </footer>
+        )}
+      </article>
+    </Reveal>
+  )
+}
+
+function CtfSpotlight({ ctfs }) {
+  if (!ctfs?.length) return null
+  return (
+    <div className="mt-14">
+      <div>
+        <p className="label">Cybersecurity &amp; Capture The Flag</p>
+        <h3 className="font-serif text-2xl font-semibold md:text-3xl">CTF competitions &amp; team spotlights</h3>
+      </div>
+      <div className="mt-6 space-y-8">
+        {ctfs.map((ctf, idx) => (
+          <CtfCard key={`${ctf.team}-${ctf.event}`} ctf={ctf} delay={idx * 0.05} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export const Achievements = () => (
   <Wrap id="achievements" num="02" kicker="Achievements" title="Contests, milestones & highlights." intro="Research, academic, and programming distinctions on the wall — with competition records logged below.">
     <Reveal>
@@ -356,6 +589,7 @@ export const Achievements = () => (
         <div className="mt-6 h-1.5 rounded-full bg-gradient-to-r from-transparent via-stone-300 to-transparent" aria-hidden />
       </div>
     </Reveal>
+    <CtfSpotlight ctfs={CTFS} />
     <Findings />
   </Wrap>
 )
