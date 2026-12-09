@@ -107,6 +107,7 @@ export function parseData(raw, file = 'data.md') {
     courses: parseList(need(s, 'courses', file).body),
     education: parseTable(need(s, 'education', file).body, ['Degree', 'School', 'Period', 'Score'], file, 'Education').map((r) => ({ degree: r.degree, school: r.school, period: r.period, score: r.score })),
     organizations: parseTable(need(s, 'leadership', file).body, ['Role', 'Organization', 'Period'], file, 'Leadership').map((r) => ({ role: r.role, org: r.organization, period: r.period })),
+    executive_committee: s.executive_committee ? parseKV(s.executive_committee.body, file) : null,
     icpc: s.icpc ? parseKV(s.icpc.body, file) : null,
     ctfs: s.ctf ? (s.ctf.subs.length ? s.ctf.subs.map((sub) => parseKV(sub.body, file)) : [parseKV(s.ctf.body, file)]) : [],
     research: s.research ? parseKV(s.research.body, file) : null,

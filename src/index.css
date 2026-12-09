@@ -66,14 +66,16 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
 .medal { transition: transform .3s; }
 .medal:hover { transform: translateY(-6px) rotate(-2deg); }
 
-/* Adaptive CTF spotlight card: single column without media, fluid two-column with media */
-.ctf-card {
+/* Adaptive spotlight cards (CTF & Executive Committee): single column without media, fluid two-column with media */
+.ctf-card,
+.spotlight-card {
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
-.ctf-card > * {
+.ctf-card > *,
+.spotlight-card > * {
   min-inline-size: 0;
 }
 .ctf-title {
@@ -93,15 +95,18 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
   }
 }
 @container (min-width: 800px) {
-  .ctf-card:has(> .ctf-media) {
-    grid-template-columns: minmax(0, 1fr) clamp(17rem, 34cqi, 23rem);
+  .ctf-card:has(> .ctf-media),
+  .spotlight-card:has(> .ctf-media) {
+    grid-template-columns: minmax(0, 1fr) clamp(17rem, 34cqi, 24rem);
     align-items: start;
     gap: 1.5rem 2rem;
   }
-  .ctf-card:has(> .ctf-media) > :not(.ctf-media) {
+  .ctf-card:has(> .ctf-media) > :not(.ctf-media),
+  .spotlight-card:has(> .ctf-media) > :not(.ctf-media) {
     grid-column: 1;
   }
-  .ctf-card:has(> .ctf-media) > .ctf-media {
+  .ctf-card:has(> .ctf-media) > .ctf-media,
+  .spotlight-card:has(> .ctf-media) > .ctf-media {
     grid-column: 2;
     grid-row: 1 / span 3;
     justify-self: stretch;
@@ -110,13 +115,16 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
 }
 @supports not selector(:has(*)) {
   @media (min-width: 960px) {
-    .ctf-card.has-scoreboard {
-      grid-template-columns: minmax(0, 1fr) 21rem;
+    .ctf-card.has-scoreboard,
+    .spotlight-card.has-scoreboard {
+      grid-template-columns: minmax(0, 1fr) 22rem;
       align-items: start;
       gap: 1.5rem 2rem;
     }
-    .ctf-card.has-scoreboard > :not(.ctf-media) { grid-column: 1; }
-    .ctf-card.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+    .ctf-card.has-scoreboard > :not(.ctf-media),
+    .spotlight-card.has-scoreboard > :not(.ctf-media) { grid-column: 1; }
+    .ctf-card.has-scoreboard > .ctf-media,
+    .spotlight-card.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
   }
 }
 

@@ -145,6 +145,19 @@ TryHackMe, HackTheBox, Web Security, Network Basics, Linux (Ubuntu), Windows
 | Competitive Programming Enthusiast | CPS Academy Community | Jan 2024 – Present |
 | Student Coordinator | Shaheed Smriti Bidyapeeth Alumni | 2020 – 2022 |
 
+## Executive Committee
+<!-- Mid-Day Programming Club, JKKNIU — Executive Committee 2025 -->
+- title: Mid-Day Programming Club, JKKNIU
+- subtitle: Executive Committee 2025
+- badge: Leadership Committee
+- period: Oct 2025 – Present
+- university: Jatiya Kabi Kazi Nazrul Islam University (JKKNIU)
+- motto: New committee · New energy · New goals
+- image: midday-exec-2025.jpg
+- summary: Selected as part of the 5-member Executive Committee 2025 of Mid-Day Programming Club, JKKNIU—fostering a stronger programming culture and guiding university programmers through regular contests, workshops, and structured training sessions.
+- members: Al Amin <https://www.facebook.com/groups/186208181757568/user/61579915929843/>; Mohiul Haque Rabby <https://www.facebook.com/groups/186208181757568/user/100015505366287/>; MD Akash Khan; Farhan Shadiq; Saurov Bhuiyan <https://www.facebook.com/groups/186208181757568/user/100021099556939/>
+- initiatives: Weekly Contests, Long Contests, Monthly Contests, Team-Formation Contests, Workshops, Training Sessions
+
 ## Projects
 <!-- Tags: comma separated. Link: where "View code" goes (defaults to your GitHub profile if left empty). -->
 | Title | Description | Tags | Link |

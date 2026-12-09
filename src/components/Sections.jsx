@@ -6,7 +6,7 @@ import {
   Send, Smartphone, Shield, Sparkles, Trophy, Users, Wrench, Code2, Monitor, Terminal, Phone, Zap,
 } from 'lucide-react'
 import {
-  CERTIFICATIONS, CONTACT_EMAIL, CONTESTS, COURSES, CTFS, EDUCATION, GROUP_COLOR, HERO, ICPC, MEDALS, ORGANIZATIONS, OVERVIEW, PROFILE, PROJECTS,
+  CERTIFICATIONS, CONTACT_EMAIL, CONTESTS, COURSES, CTFS, EDUCATION, EXECUTIVE_COMMITTEE, GROUP_COLOR, HERO, ICPC, MEDALS, ORGANIZATIONS, OVERVIEW, PROFILE, PROJECTS,
   RESEARCH, RESEARCH_ICCIT, SKILLS, SKILL_GROUPS, STATS, SURVEY, SURVEY_PAPERS,
 } from '../data'
 
@@ -1443,6 +1443,125 @@ export const CompetitiveProgramming = () => {
 /* ───────── § 06 Credentials ───────── */
 const orgGroups = () => Object.entries(ORGANIZATIONS.reduce((m, o) => ((m[o.org] ||= []).push(o), m), {}))
 
+function ExecutiveCommitteeSpotlight({ ec }) {
+  if (!ec) return null
+  const members = parseLabeledLinks(ec.members)
+  const initiatives = (ec.initiatives || '').split(',').map((s) => s.trim()).filter(Boolean)
+  const imgSrc = ec.image ? `${import.meta.env.BASE_URL}${ec.image}` : ''
+
+  return (
+    <Reveal className="mt-12">
+      <article className={`spotlight-card relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8 ${imgSrc ? 'has-scoreboard' : ''}`}>
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl" aria-hidden />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden />
+
+        <header className="relative min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 sm:px-3 sm:text-xs">
+              <Users size={12} aria-hidden />
+              {ec.badge || 'Leadership Committee'}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 sm:text-xs">
+              <Sparkles size={12} aria-hidden />
+              {ec.subtitle}
+            </span>
+            {ec.period && (
+              <span className="chip !px-2.5 !py-0.5 !text-[11px] font-mono text-stone-500 sm:!text-xs">{ec.period}</span>
+            )}
+          </div>
+
+          <h4 className="ctf-title mt-3 font-serif font-bold tracking-tight text-ink sm:mt-4">
+            {ec.title}
+          </h4>
+          <p className="mt-1.5 flex flex-col gap-1 text-xs text-stone-600 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:text-sm">
+            <span className="inline-flex items-center gap-1.5 font-medium text-ink">
+              <Building2 size={14} className="shrink-0 text-accent" aria-hidden />
+              <span>{ec.university}</span>
+            </span>
+            {ec.motto && (
+              <>
+                <span className="hidden text-stone-400 sm:inline" aria-hidden>·</span>
+                <span className="font-mono text-xs text-amber-700 dark:text-amber-300">{ec.motto}</span>
+              </>
+            )}
+          </p>
+        </header>
+
+        <div className="relative min-w-0 space-y-4 sm:space-y-5">
+          <p className="ctf-summary text-sm leading-relaxed text-stone-700 md:text-base md:leading-relaxed">
+            {ec.summary}
+          </p>
+
+          {members.length > 0 && (
+            <div className="rounded-2xl border border-stone-200/80 bg-stone-50/60 p-3.5 sm:p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-600">
+                  <Award size={14} className="text-accent" aria-hidden />
+                  {ec.subtitle || 'Executive Committee'} ({members.length} Members)
+                </span>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                {members.map((m) => {
+                  const isSelf = /mohiul haque/i.test(m.label)
+                  const baseCls = isSelf
+                    ? 'chip !border-accent/40 !bg-accent-soft/40 font-semibold text-accent-dark'
+                    : 'chip text-stone-700'
+                  return m.url ? (
+                    <a
+                      key={m.label}
+                      href={m.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`ctf-touch-target ${baseCls} inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs hover:border-accent hover:text-accent`}
+                    >
+                      <span>{isSelf ? `★ ${m.label}` : m.label}</span>
+                      <ArrowUpRight size={11} className="shrink-0 opacity-70" aria-hidden />
+                    </a>
+                  ) : (
+                    <span
+                      key={m.label}
+                      className={`${baseCls} inline-flex items-center gap-1.5 !px-3 !py-1.5 !text-xs`}
+                    >
+                      <span>{isSelf ? `★ ${m.label}` : m.label}</span>
+                    </span>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {imgSrc && (
+          <div className="ctf-media relative min-w-0">
+            <img
+              src={imgSrc}
+              alt={`${ec.title} — ${ec.subtitle} banner showing executive members`}
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded-2xl border border-stone-200/90 bg-emerald-950 object-contain shadow-lg"
+            />
+          </div>
+        )}
+
+        {initiatives.length > 0 && (
+          <footer className="relative flex min-w-0 flex-wrap items-center gap-2 border-t border-stone-200/80 pt-4">
+            <span className="label mr-1">Initiatives:</span>
+            {initiatives.map((item) => (
+              <span
+                key={item}
+                className="rounded-full bg-stone-100 px-3 py-1 text-xs font-medium text-stone-700"
+              >
+                {item}
+              </span>
+            ))}
+          </footer>
+        )}
+      </article>
+    </Reveal>
+  )
+}
+
 export const Credentials = () => (
   <div className="bg-stone-100/70">
     <Wrap id="credentials" num="06" kicker="Background" title="Certified, educated, and leading.">
@@ -1482,9 +1601,9 @@ export const Credentials = () => (
             {orgGroups().map(([org, roles]) => (
               <div key={org} className="tile !p-5">
                 <p className="font-semibold">{org}</p>
-                <ul className="mt-2 space-y-1">
+                <ul className="mt-2 space-y-1.5">
                   {roles.map((r) => (
-                    <li key={r.role + r.period} className="flex justify-between gap-3 text-sm"><span className="text-stone-700">{r.role}</span><span className="shrink-0 text-stone-400">{r.period}</span></li>
+                    <li key={r.role + r.period} className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 text-sm"><span className="text-stone-700">{r.role}</span><span className="shrink-0 text-stone-400">{r.period}</span></li>
                   ))}
                 </ul>
               </div>
@@ -1492,6 +1611,8 @@ export const Credentials = () => (
           </div>
         </div>
       </div>
+
+      <ExecutiveCommitteeSpotlight ec={EXECUTIVE_COMMITTEE} />
     </Wrap>
   </div>
 )

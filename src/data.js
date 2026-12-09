@@ -14,6 +14,7 @@ export const CERTIFICATIONS = raw.certifications
 export const COURSES = raw.courses
 export const EDUCATION = raw.education
 export const ORGANIZATIONS = raw.organizations
+export const EXECUTIVE_COMMITTEE = raw.executive_committee
 export const PROJECTS = raw.projects
 export const ICPC = raw.icpc
 export const CTFS = raw.ctfs || []
