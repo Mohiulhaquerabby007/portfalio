@@ -95,30 +95,19 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
   }
 }
 @container (min-width: 760px) {
-  .spotlight-grid:has(> .ctf-media) {
+  .spotlight-grid.has-media {
     grid-template-columns: minmax(0, 1fr) clamp(18rem, 36cqi, 24rem);
     align-items: start;
     gap: 1.5rem 2rem;
   }
-  .spotlight-grid:has(> .ctf-media) > :not(.ctf-media) {
+  .spotlight-grid.has-media > :not(.ctf-media) {
     grid-column: 1;
   }
-  .spotlight-grid:has(> .ctf-media) > .ctf-media {
+  .spotlight-grid.has-media > .ctf-media {
     grid-column: 2;
     grid-row: 1 / span 3;
     justify-self: stretch;
     align-self: start;
-  }
-}
-@supports not selector(:has(*)) {
-  @media (min-width: 900px) {
-    .spotlight-grid.has-scoreboard {
-      grid-template-columns: minmax(0, 1fr) 22rem;
-      align-items: start;
-      gap: 1.5rem 2rem;
-    }
-    .spotlight-grid.has-scoreboard > :not(.ctf-media) { grid-column: 1; }
-    .spotlight-grid.has-scoreboard > .ctf-media { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
   }
 }
 

@@ -402,7 +402,7 @@ function CtfCard({ ctf, delay = 0 }) {
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
 
-        <div className={`spotlight-grid relative ${images.length ? 'has-scoreboard' : ''}`}>
+        <div className={`spotlight-grid relative ${images.length ? 'has-media' : ''}`}>
           <header className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 sm:px-3 sm:text-xs">
@@ -1457,7 +1457,7 @@ function ExecutiveCommitteeSpotlight({ ec }) {
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden />
 
-        <div className={`spotlight-grid relative ${imgSrc ? 'has-scoreboard' : ''}`}>
+        <div className={`spotlight-grid relative ${imgSrc ? 'has-media' : ''}`}>
           <header className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 sm:px-3 sm:text-xs">
