@@ -398,9 +398,9 @@ function CtfCard({ ctf, delay = 0 }) {
 
   return (
     <Reveal delay={delay}>
-      <article className="spotlight-shell relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
+      <article className="spotlight-card spotlight-shell relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl sm:p-6 md:p-8">
+        <div className="spotlight-glow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" aria-hidden />
+        <div className="spotlight-glow pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" aria-hidden />
 
         <div className={`spotlight-grid relative ${images.length ? 'has-media' : ''}`}>
           <header className="min-w-0">
@@ -516,7 +516,7 @@ function CtfCard({ ctf, delay = 0 }) {
                 alt={currentImg.alt}
                 loading="lazy"
                 decoding="async"
-                className="max-h-[24rem] w-full rounded-2xl border border-stone-200/90 bg-stone-950 object-contain shadow-lg sm:max-h-[28rem]"
+                className="spotlight-image max-h-[24rem] w-full rounded-2xl border border-stone-200/90 bg-stone-950 object-contain shadow-lg sm:max-h-[28rem]"
               />
               {images.length > 1 && (
                 <>
@@ -1453,9 +1453,9 @@ function ExecutiveCommitteeSpotlight({ ec }) {
 
   return (
     <Reveal className="mt-12">
-      <article className="spotlight-shell relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl transition duration-300 hover:shadow-2xl sm:p-6 md:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden />
+      <article className="spotlight-card spotlight-shell relative overflow-hidden rounded-3xl border border-stone-200/90 bg-surface p-4 shadow-xl sm:p-6 md:p-8">
+        <div className="spotlight-glow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl" aria-hidden />
+        <div className="spotlight-glow pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" aria-hidden />
 
         <div className={`spotlight-grid relative ${imgSrc ? 'has-media' : ''}`}>
           <header className="min-w-0">
@@ -1542,7 +1542,7 @@ function ExecutiveCommitteeSpotlight({ ec }) {
                 alt={`${ec.title} — ${ec.subtitle} banner showing executive members`}
                 loading="lazy"
                 decoding="async"
-                className="w-full rounded-2xl border border-stone-200/90 bg-emerald-950 object-contain shadow-lg"
+                className="spotlight-image w-full rounded-2xl border border-stone-200/90 bg-emerald-950 object-contain shadow-lg"
               />
             </div>
           )}

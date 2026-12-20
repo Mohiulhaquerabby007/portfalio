@@ -70,6 +70,38 @@ body { @apply bg-paper font-sans text-ink antialiased transition-colors duration
 .spotlight-shell {
   container-type: inline-size;
 }
+.spotlight-card {
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+.spotlight-card:focus-within {
+  border-color: rgb(var(--accent) / .45);
+  box-shadow: 0 18px 48px rgb(0 0 0 / .14);
+}
+.spotlight-glow {
+  opacity: .65;
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+.spotlight-image {
+  transition: transform 320ms ease;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card, .spotlight-glow, .spotlight-image { transition: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(var(--accent) / .45);
+    box-shadow: 0 20px 52px rgb(0 0 0 / .16);
+  }
+  .spotlight-card:hover .spotlight-glow {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  .spotlight-card:hover .spotlight-image {
+    transform: scale(1.015);
+  }
+}
 .spotlight-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
